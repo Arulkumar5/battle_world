@@ -15,26 +15,10 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.auth import AuthenticatedUser, get_current_user
 from app.database import Base, get_db
 from app.main import create_app
 from app.services.gemini_service import GeminiService
 from scripts.seed_db import seed_database
-
-TEST_USER_ID = "student_test_001"
-
-
-@pytest.fixture()
-def test_user() -> AuthenticatedUser:
-    """Default authenticated test user for feature route tests."""
-    return AuthenticatedUser(
-        user_id=TEST_USER_ID,
-        email="student@example.com",
-        role="authenticated",
-        session_id="test-session-001",
-        aal="aal1",
-        is_anonymous=False,
-    )
 
 
 @pytest.fixture(autouse=True)
@@ -82,25 +66,8 @@ def test_db_session():
 
 
 @pytest.fixture()
-def client(test_db_session, test_user):
-    """FastAPI TestClient wired to the isolated test DB with an authenticated user."""
-    app = create_app()
-
-    def override_get_db():
-        try:
-            yield test_db_session
-        finally:
-            pass
-
-    app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_current_user] = lambda: test_user
-    with TestClient(app) as tc:
-        yield tc
-
-
-@pytest.fixture()
-def unauthenticated_client(test_db_session):
-    """FastAPI TestClient with real JWT auth dependency enabled (no user override)."""
+def client(test_db_session):
+    """FastAPI TestClient wired to the isolated test DB."""
     app = create_app()
 
     def override_get_db():
