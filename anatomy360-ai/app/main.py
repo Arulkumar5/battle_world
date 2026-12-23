@@ -22,11 +22,12 @@ logger = logging.getLogger(__name__)
 async def lifespan(_app: FastAPI):
     deps = get_rag_deps()
     try:
-        deps.db.initialize_schema()
+        if not deps.settings.use_supabase_rest:
+            deps.db.initialize_schema()
         synced = deps.vector_store.seed_structures(deps.matcher.all_structures())
-        logger.info("RAG schema initialized | shared structures synced=%d | %s", synced, deps.settings)
+        logger.info("RAG startup ready | shared structures synced=%d | %s", synced, deps.settings)
     except Exception as exc:
-        logger.warning("Startup schema initialization skipped: %s", type(exc).__name__)
+        logger.warning("Startup initialization skipped: %s", type(exc).__name__)
     yield
 
 

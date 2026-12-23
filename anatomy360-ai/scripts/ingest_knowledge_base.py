@@ -20,7 +20,8 @@ FOLDER_DEFAULTS = {
 
 def main() -> None:
     deps = get_rag_deps()
-    deps.db.initialize_schema()
+    if not deps.settings.use_supabase_rest:
+        deps.db.initialize_schema()
     synced = deps.vector_store.seed_structures(deps.matcher.all_structures())
     print(f"Synced {synced} shared 3D structures.")
 

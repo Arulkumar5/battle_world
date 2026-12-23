@@ -17,6 +17,7 @@ from fastapi import (
 
 from app.config import Settings, get_settings
 from app.database.connection import DatabaseError, DatabaseManager
+from app.database.supabase_client import SupabaseRestClient, SupabaseVectorStore
 from app.models.schemas import (
     DeleteDocumentResponse,
     DocumentRecord,
@@ -78,7 +79,15 @@ def get_rag_deps() -> RagDependencies:
         loader = DocumentLoader(settings)
         chunker = AnatomyTextChunker(matcher=matcher, settings=settings)
         embedder = GeminiEmbeddingService(settings=settings)
-        vector_store = VectorStore(db=db)
+        if settings.use_supabase_rest:
+            supa_client = SupabaseRestClient(
+                project_url=settings.supabase_url,
+                api_key=settings.supabase_backend_key,
+            )
+            vector_store = SupabaseVectorStore(client=supa_client)  # type: ignore[assignment]
+            logger.info("Using Supabase REST pgvector store (%s)", settings.supabase_url)
+        else:
+            vector_store = VectorStore(db=db)
         retriever = AnatomyRetriever(vector_store=vector_store, embedder=embedder, matcher=matcher, settings=settings)
         generator = GroundedAnswerGenerator(settings=settings)
         _cached_deps = RagDependencies(
@@ -331,7 +340,10 @@ def delete_document(document_id: str, deps: RagDependencies = Depends(get_rag_de
 
 @router.get("/health", response_model=RagHealthResponse, summary="RAG System Health Check")
 def rag_health(deps: RagDependencies = Depends(get_rag_deps)) -> RagHealthResponse:
-    db_ok, dialect, has_pgvec = deps.db.check_health()
+    if isinstance(deps.vector_store, SupabaseVectorStore):
+        db_ok, dialect, has_pgvec = deps.vector_store.check_health()
+    else:
+        db_ok, dialect, has_pgvec = deps.db.check_health()
     counts = {"documents": 0, "chunks": 0, "structures": 0}
     if db_ok:
         try:
@@ -339,7 +351,9 @@ def rag_health(deps: RagDependencies = Depends(get_rag_deps)) -> RagHealthRespon
         except Exception:
             pass
 
-    healthy = db_ok and (not deps.db.is_postgres or has_pgvec)
+    healthy = db_ok and (
+        dialect == "supabase_rest" or not deps.db.is_postgres or has_pgvec
+    )
     return RagHealthResponse(
         status="ok" if healthy else "degraded",
         database_connected=db_ok,
@@ -354,6 +368,7 @@ def rag_health(deps: RagDependencies = Depends(get_rag_deps)) -> RagHealthRespon
         structures_count=counts["structures"],
         details={
             "admin_auth_configured": bool(deps.settings.rag_admin_api_key),
+            "supabase_configured": deps.settings.supabase_configured,
             "chunk_size": deps.settings.chunk_size,
             "chunk_overlap": deps.settings.chunk_overlap,
         },

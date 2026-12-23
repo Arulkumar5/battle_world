@@ -47,7 +47,7 @@ class Settings:
     embedding_batch_size: int
     embedding_max_retries: int
 
-    # Database (PostgreSQL + pgvector primary)
+    # Database (PostgreSQL + pgvector primary, OR Supabase URL + API key)
     database_url: str
 
     # Chunking & retrieval
@@ -69,6 +69,11 @@ class Settings:
     cors_origins: tuple[str, ...]
     structure_registry_path: Path
 
+    # Optional Supabase Project URL + API Keys (secret key strictly server-side)
+    supabase_url: str = ""
+    supabase_publishable_key: str = ""
+    supabase_secret_key: str = ""
+
     @property
     def max_upload_bytes(self) -> int:
         return self.max_upload_size_mb * 1024 * 1024
@@ -82,12 +87,25 @@ class Settings:
         url = self.database_url.lower()
         return url.startswith("postgres://") or url.startswith("postgresql://") or url.startswith("postgresql+")
 
+    @property
+    def supabase_backend_key(self) -> str:
+        return (self.supabase_secret_key or self.supabase_publishable_key).strip()
+
+    @property
+    def supabase_configured(self) -> bool:
+        return bool(self.supabase_url.strip() and self.supabase_backend_key)
+
+    @property
+    def use_supabase_rest(self) -> bool:
+        return self.supabase_configured and not self.is_postgres
+
     def __repr__(self) -> str:
         """Redact sensitive values from accidental logs."""
         return (
             f"Settings(app_env={self.app_env!r}, gen_model={self.gemini_generation_model!r}, "
             f"embed_model={self.gemini_embedding_model!r}, dim={self.embedding_dimension}, "
-            f"gemini_configured={self.gemini_configured}, admin_key_set={bool(self.rag_admin_api_key)})"
+            f"gemini_configured={self.gemini_configured}, supabase_configured={self.supabase_configured}, "
+            f"admin_key_set={bool(self.rag_admin_api_key)})"
         )
 
 
@@ -127,6 +145,13 @@ def get_settings() -> Settings:
         embedding_batch_size=max(1, _env_int("EMBEDDING_BATCH_SIZE", 16)),
         embedding_max_retries=max(0, _env_int("EMBEDDING_MAX_RETRIES", 3)),
         database_url=os.getenv("DATABASE_URL", "sqlite:///./rag_dev.db").strip(),
+        supabase_url=os.getenv("SUPABASE_URL", "").strip(),
+        supabase_publishable_key=(
+            os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv("SUPABASE_ANON_KEY") or ""
+        ).strip(),
+        supabase_secret_key=(
+            os.getenv("SUPABASE_SECRET_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
+        ).strip(),
         chunk_size=max(150, _env_int("CHUNK_SIZE", 900)),
         chunk_overlap=max(0, _env_int("CHUNK_OVERLAP", 150)),
         default_top_k=max(1, _env_int("DEFAULT_TOP_K", 5)),

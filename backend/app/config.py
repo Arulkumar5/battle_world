@@ -37,8 +37,24 @@ class Settings(BaseSettings):
     # Database (PostgreSQL primary; SQLite allowed for local dev/testing)
     database_url: str = "sqlite:///./anatomy360_dev.db"
 
+    # Optional Supabase Project URL + API Keys (secret key strictly server-side!)
+    supabase_url: str = ""
+    supabase_publishable_key: str = Field(default="", repr=False)
+    supabase_secret_key: str = Field(default="", repr=False)
+
+    @property
+    def supabase_backend_key(self) -> str:
+        return (self.supabase_secret_key or self.supabase_publishable_key).strip()
+
     # CORS origins (comma-separated string)
     cors_origins: str = "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173"
+
+    # Supabase Auth (backend verifies Bearer JWTs via JWKS; no secret/service_role key required)
+    supabase_url: str = ""
+    supabase_jwt_audience: str = "authenticated"
+    supabase_jwks_url: str = ""
+    supabase_jwt_secret: str = Field(default="", repr=False)
+    supabase_allow_anonymous: bool = False
 
     # RAG Settings
     rag_min_score: float = 0.14
@@ -49,6 +65,22 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def resolved_supabase_issuer(self) -> str:
+        base = self.supabase_url.strip().rstrip("/")
+        return f"{base}/auth/v1" if base else ""
+
+    @property
+    def resolved_supabase_jwks_url(self) -> str:
+        if self.supabase_jwks_url.strip():
+            return self.supabase_jwks_url.strip()
+        issuer = self.resolved_supabase_issuer
+        return f"{issuer}/.well-known/jwks.json" if issuer else ""
+
+    @property
+    def supabase_auth_configured(self) -> bool:
+        return bool(self.supabase_url.strip() or self.supabase_jwks_url.strip())
 
     @property
     def resolved_registry_path(self) -> Path:
