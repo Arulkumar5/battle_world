@@ -50,6 +50,8 @@ export default function App() {
           <div className="student-input">
             <User size={14} />
             <input
+              id="student-id-input"
+              name="student_id"
               aria-label="Student ID"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value || "demo_student")}

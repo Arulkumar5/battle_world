@@ -4,12 +4,27 @@ import { anatomyApi } from "../api/anatomyApi.js";
 
 function renderFormattedText(text) {
   return text.split("\n").map((line, i) => {
-    const htmlParts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, j) => {
+    const htmlParts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, j) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         return <strong key={j}>{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith("*") && part.endsWith("*")) {
         return <em key={j}>{part.slice(1, -1)}</em>;
+      }
+      if (part.startsWith("`") && part.endsWith("`")) {
+        return (
+          <code
+            key={j}
+            style={{
+              background: "#f1f5f9",
+              padding: "0.08rem 0.3rem",
+              borderRadius: 4,
+              fontSize: "0.82em",
+            }}
+          >
+            {part.slice(1, -1)}
+          </code>
+        );
       }
       return part;
     });
@@ -46,10 +61,12 @@ export function AnatomyChatbot({ studentId = "demo_student", activeStructureId =
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const endRef = useRef(null);
+  const inFlightRef = useRef(false);
 
   const sendQuestion = async (questionText) => {
     const cleaned = questionText.trim();
-    if (!cleaned || loading) return;
+    if (!cleaned || loading || inFlightRef.current) return;
+    inFlightRef.current = true;
 
     setError("");
     const userMsg = { role: "user", content: cleaned };
@@ -94,6 +111,7 @@ export function AnatomyChatbot({ studentId = "demo_student", activeStructureId =
     } catch (err) {
       setError(err.message || "Failed to contact AI assistant backend.");
     } finally {
+      inFlightRef.current = false;
       setLoading(false);
     }
   };
@@ -204,6 +222,8 @@ export function AnatomyChatbot({ studentId = "demo_student", activeStructureId =
 
       <form className="chat-form" onSubmit={handleSubmit}>
         <input
+          id="chat-message-input"
+          name="message"
           className="input"
           placeholder="Ask about any muscle, bone, organ, nerve, or follow-up question..."
           value={input}
