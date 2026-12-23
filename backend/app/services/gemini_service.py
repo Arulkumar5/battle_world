@@ -167,6 +167,21 @@ class GeminiService:
 
         raise GeminiServiceError(f"Gemini JSON request exhausted retries: {last_exc}")
 
+    def embed_query_768(self, query: str, model: str = "gemini-embedding-001") -> list[float]:
+        """Generate a 768-dim L2-normalized embedding for live Supabase pgvector RAG search."""
+        cleaned = (query or "").strip()
+        if not cleaned:
+            raise GeminiServiceError("Cannot embed an empty query.")
+        client = self._get_client()
+        config = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY", output_dimensionality=768)
+        resp = client.models.embed_content(model=model, contents=[cleaned], config=config)
+        embs = getattr(resp, "embeddings", None)
+        if not embs or len(embs[0].values) != 768:
+            raise GeminiServiceError("Unexpected embedding response from Gemini API.")
+        vals = [float(x) for x in embs[0].values]
+        norm = sum(v * v for v in vals) ** 0.5
+        return [v / norm for v in vals] if norm > 0 else vals
+
     @staticmethod
     def _parse_json(raw: str) -> Any:
         cleaned = raw.strip()

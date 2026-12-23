@@ -15,10 +15,50 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from app.auth import AuthenticatedUser, get_current_user
 from app.database import Base, get_db
 from app.main import create_app
 from app.services.gemini_service import GeminiService
 from scripts.seed_db import seed_database
+
+TEST_USER_ID = "student_test_001"
+
+
+@pytest.fixture()
+def test_user() -> AuthenticatedUser:
+    """Default authenticated test user for feature route tests."""
+    return AuthenticatedUser(
+        user_id=TEST_USER_ID,
+        email="student@example.com",
+        role="authenticated",
+        session_id="test-session-001",
+        aal="aal1",
+        is_anonymous=False,
+    )
+
+
+@pytest.fixture(autouse=True)
+def isolate_external_apis(monkeypatch):
+    """Ensure automated unit tests never make live Gemini or Supabase HTTP calls."""
+    from app.config import get_settings
+    from app.services import gemini_service as gs_mod
+
+    base = get_settings()
+    isolated = base.model_copy(
+        update={
+            "gemini_api_key": "",
+            "supabase_url": "",
+            "supabase_publishable_key": "",
+            "supabase_secret_key": "",
+        }
+    )
+    monkeypatch.setattr("app.config.get_settings", lambda: isolated)
+    monkeypatch.setattr("app.services.gemini_service.get_settings", lambda: isolated)
+    monkeypatch.setattr("app.services.supabase_service.get_settings", lambda: isolated)
+    monkeypatch.setattr("app.api.health.get_settings", lambda: isolated)
+    gs_mod.get_gemini_service.cache_clear()
+    yield
+    gs_mod.get_gemini_service.cache_clear()
 
 
 @pytest.fixture()
@@ -42,8 +82,25 @@ def test_db_session():
 
 
 @pytest.fixture()
-def client(test_db_session):
-    """FastAPI TestClient wired to the isolated test DB."""
+def client(test_db_session, test_user):
+    """FastAPI TestClient wired to the isolated test DB with an authenticated user."""
+    app = create_app()
+
+    def override_get_db():
+        try:
+            yield test_db_session
+        finally:
+            pass
+
+    app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_current_user] = lambda: test_user
+    with TestClient(app) as tc:
+        yield tc
+
+
+@pytest.fixture()
+def unauthenticated_client(test_db_session):
+    """FastAPI TestClient with real JWT auth dependency enabled (no user override)."""
     app = create_app()
 
     def override_get_db():

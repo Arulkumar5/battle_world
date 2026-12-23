@@ -1,0 +1,78 @@
+{
+  "positive_cases": 5,
+  "hit_at_1": 1.0,
+  "hit_at_4": 1.0,
+  "mrr": 1.0,
+  "negative_rejection_rate": 1.0,
+  "results": [
+    {
+      "id": "eval_01",
+      "type": "positive",
+      "expected": "muscle_biceps_brachii",
+      "returned": [
+        "muscle_biceps_brachii",
+        "muscle_triceps_brachii",
+        "organ_cerebrum"
+      ],
+      "rank": 1,
+      "top_sim": 0.729
+    },
+    {
+      "id": "eval_02",
+      "type": "positive",
+      "expected": "muscle_triceps_brachii",
+      "returned": [
+        "muscle_triceps_brachii",
+        "muscle_biceps_brachii",
+        "muscle_deltoid"
+      ],
+      "rank": 1,
+      "top_sim": 0.7461
+    },
+    {
+      "id": "eval_03",
+      "type": "positive",
+      "expected": "bone_clavicle",
+      "returned": [
+        "bone_clavicle",
+        "bone_scapula",
+        "bone_humerus",
+        "muscle_deltoid"
+      ],
+      "rank": 1,
+      "top_sim": 0.717
+    },
+    {
+      "id": "eval_04",
+      "type": "positive",
+      "expected": "organ_heart",
+      "returned": [
+        "organ_heart",
+        "organ_lungs",
+        "vessel_aorta",
+        "organ_liver"
+      ],
+      "rank": 1,
+      "top_sim": 0.66
+    },
+    {
+      "id": "eval_05",
+      "type": "positive",
+      "expected": "muscle_diaphragm",
+      "returned": [
+        "muscle_diaphragm",
+        "organ_heart",
+        "organ_lungs",
+        "organ_cerebrum"
+      ],
+      "rank": 1,
+      "top_sim": 0.683
+    },
+    {
+      "id": "eval_06",
+      "type": "negative",
+      "top_sim": 0.6135,
+      "passed": true
+    }
+  ]
+}

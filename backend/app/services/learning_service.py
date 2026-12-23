@@ -26,6 +26,7 @@ from app.schemas import (
 from app.services.gemini_service import GeminiService, GeminiServiceError, get_gemini_service
 from app.services.rag_service import AnatomyRAGService, get_rag_service
 from app.services.structure_registry import StructureRegistryService, get_structure_registry
+from app.services.supabase_service import SupabaseBackendService
 
 logger = logging.getLogger(__name__)
 
@@ -179,6 +180,26 @@ class LearningService:
             recs_created = 1
 
         db.commit()
+
+        # Best-effort mirror to Supabase quiz_attempts table (non-blocking if schema not applied yet)
+        supa = SupabaseBackendService()
+        if supa.is_configured:
+            supa.mirror_quiz_attempt(
+                {
+                    "attempt_id": attempt_id,
+                    "quiz_session_id": attempt.quiz_session_id,
+                    "student_id": request.student_id,
+                    "body_system": request.body_system,
+                    "topic": request.topic,
+                    "difficulty": request.difficulty,
+                    "total_questions": request.total_questions,
+                    "correct_answers": request.correct_answers,
+                    "score_percentage": score_pct,
+                    "question_results": request.question_results,
+                    "summary_feedback": attempt.summary_feedback,
+                    "submitted_at": now.isoformat(),
+                }
+            )
 
         return SaveResultResponse(
             attempt_id=attempt_id,

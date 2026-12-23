@@ -217,7 +217,7 @@ class SubmittedAnswer(BaseModel):
 
 class EvaluateQuizRequest(BaseModel):
     quiz_session_id: str = Field(..., min_length=1, max_length=100)
-    student_id: str = Field(default="demo_student", min_length=1, max_length=100)
+    student_id: str | None = Field(default=None, min_length=1, max_length=100)
     answers: list[SubmittedAnswer] = Field(..., min_length=1)
     save_result: bool = True
 
@@ -256,7 +256,7 @@ class EvaluateQuizResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 class SaveResultRequest(BaseModel):
-    student_id: str = Field(..., min_length=1, max_length=100)
+    student_id: str | None = Field(default=None, min_length=1, max_length=100)
     body_system: str = Field(..., min_length=1, max_length=100)
     topic: str = Field(..., min_length=1, max_length=180)
     difficulty: DifficultyLevel = "beginner"
@@ -358,5 +358,7 @@ class HealthResponse(BaseModel):
     database_dialect: str
     gemini_configured: bool
     gemini_model: str
+    supabase_configured: bool = False
+    supabase_connected: bool = False
     registry_structures_count: int
     rag_documents_count: int

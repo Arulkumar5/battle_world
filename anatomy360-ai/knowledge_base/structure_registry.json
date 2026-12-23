@@ -8,7 +8,12 @@
       "scientific_name": "Musculus biceps brachii",
       "category": "Muscle",
       "body_system": "Muscular System",
-      "synonyms": ["biceps", "bicep", "front arm muscle"],
+      "synonyms": [
+        "biceps",
+        "bicep",
+        "front arm muscle",
+        "two-headed arm muscle"
+      ],
       "mesh_key": "SM_Muscle_BicepsBrachii"
     },
     {
@@ -17,7 +22,12 @@
       "scientific_name": "Musculus triceps brachii",
       "category": "Muscle",
       "body_system": "Muscular System",
-      "synonyms": ["triceps", "tricep", "back arm muscle"],
+      "synonyms": [
+        "triceps",
+        "tricep",
+        "back arm muscle",
+        "three-headed arm muscle"
+      ],
       "mesh_key": "SM_Muscle_TricepsBrachii"
     },
     {
@@ -26,8 +36,55 @@
       "scientific_name": "Musculus deltoideus",
       "category": "Muscle",
       "body_system": "Muscular System",
-      "synonyms": ["delts", "shoulder muscle"],
+      "synonyms": [
+        "delts",
+        "delt",
+        "shoulder muscle",
+        "shoulder cap"
+      ],
       "mesh_key": "SM_Muscle_Deltoid"
+    },
+    {
+      "structure_id": "muscle_pectoralis_major",
+      "name": "Pectoralis Major",
+      "scientific_name": "Musculus pectoralis major",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": [
+        "pec major",
+        "pecs",
+        "chest muscle",
+        "pectoral muscle"
+      ],
+      "mesh_key": "SM_Muscle_PectoralisMajor"
+    },
+    {
+      "structure_id": "muscle_latissimus_dorsi",
+      "name": "Latissimus Dorsi",
+      "scientific_name": "Musculus latissimus dorsi",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": [
+        "lats",
+        "lat",
+        "broad back muscle",
+        "swimmer's muscle"
+      ],
+      "mesh_key": "SM_Muscle_LatissimusDorsi"
+    },
+    {
+      "structure_id": "muscle_rectus_abdominis",
+      "name": "Rectus Abdominis",
+      "scientific_name": "Musculus rectus abdominis",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": [
+        "abs",
+        "six pack",
+        "abdominal muscle",
+        "rectus ab"
+      ],
+      "mesh_key": "SM_Muscle_RectusAbdominis"
     },
     {
       "structure_id": "muscle_quadriceps_femoris",
@@ -35,8 +92,26 @@
       "scientific_name": "Musculus quadriceps femoris",
       "category": "Muscle",
       "body_system": "Muscular System",
-      "synonyms": ["quads", "front thigh muscle"],
+      "synonyms": [
+        "quads",
+        "quad",
+        "front thigh muscles",
+        "quadriceps"
+      ],
       "mesh_key": "SM_Muscle_QuadricepsFemoris"
+    },
+    {
+      "structure_id": "muscle_gastrocnemius",
+      "name": "Gastrocnemius",
+      "scientific_name": "Musculus gastrocnemius",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": [
+        "calf muscle",
+        "calves",
+        "gastroc"
+      ],
+      "mesh_key": "SM_Muscle_Gastrocnemius"
     },
     {
       "structure_id": "muscle_diaphragm",
@@ -44,7 +119,11 @@
       "scientific_name": "Diaphragma",
       "category": "Muscle",
       "body_system": "Respiratory System",
-      "synonyms": ["diaphragm", "breathing muscle"],
+      "synonyms": [
+        "diaphragm",
+        "breathing muscle",
+        "respiratory diaphragm"
+      ],
       "mesh_key": "SM_Muscle_Diaphragm"
     },
     {
@@ -53,7 +132,11 @@
       "scientific_name": "Os humerus",
       "category": "Bone",
       "body_system": "Skeletal System",
-      "synonyms": ["upper arm bone"],
+      "synonyms": [
+        "upper arm bone",
+        "arm bone",
+        "funny bone"
+      ],
       "mesh_key": "SM_Bone_Humerus"
     },
     {
@@ -62,7 +145,11 @@
       "scientific_name": "Scapula",
       "category": "Bone",
       "body_system": "Skeletal System",
-      "synonyms": ["shoulder blade"],
+      "synonyms": [
+        "shoulder blade",
+        "wing bone",
+        "shoulder bone"
+      ],
       "mesh_key": "SM_Bone_Scapula"
     },
     {
@@ -71,8 +158,37 @@
       "scientific_name": "Clavicula",
       "category": "Bone",
       "body_system": "Skeletal System",
-      "synonyms": ["collarbone", "collar bone"],
+      "synonyms": [
+        "collarbone",
+        "collar bone"
+      ],
       "mesh_key": "SM_Bone_Clavicle"
+    },
+    {
+      "structure_id": "bone_radius",
+      "name": "Radius",
+      "scientific_name": "Radius",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": [
+        "radial bone",
+        "thumb-side forearm bone",
+        "lateral forearm bone"
+      ],
+      "mesh_key": "SM_Bone_Radius"
+    },
+    {
+      "structure_id": "bone_ulna",
+      "name": "Ulna",
+      "scientific_name": "Ulna",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": [
+        "ulnar bone",
+        "pinky-side forearm bone",
+        "medial forearm bone"
+      ],
+      "mesh_key": "SM_Bone_Ulna"
     },
     {
       "structure_id": "bone_femur",
@@ -80,7 +196,11 @@
       "scientific_name": "Os femoris",
       "category": "Bone",
       "body_system": "Skeletal System",
-      "synonyms": ["thigh bone", "thighbone"],
+      "synonyms": [
+        "thigh bone",
+        "thighbone",
+        "femoral bone"
+      ],
       "mesh_key": "SM_Bone_Femur"
     },
     {
@@ -89,62 +209,26 @@
       "scientific_name": "Tibia",
       "category": "Bone",
       "body_system": "Skeletal System",
-      "synonyms": ["shinbone", "shin bone"],
+      "synonyms": [
+        "shinbone",
+        "shin bone",
+        "tibial bone"
+      ],
       "mesh_key": "SM_Bone_Tibia"
     },
     {
-      "structure_id": "organ_heart",
-      "name": "Heart",
-      "scientific_name": "Cor",
-      "category": "Organ",
-      "body_system": "Cardiovascular System",
-      "synonyms": ["cardiac organ", "myocardium"],
-      "mesh_key": "SM_Organ_Heart"
-    },
-    {
-      "structure_id": "vessel_aorta",
-      "name": "Aorta",
-      "scientific_name": "Aorta",
-      "category": "Vessel",
-      "body_system": "Cardiovascular System",
-      "synonyms": ["main artery", "largest artery"],
-      "mesh_key": "SM_Vessel_Aorta"
-    },
-    {
-      "structure_id": "organ_lungs",
-      "name": "Lungs",
-      "scientific_name": "Pulmones",
-      "category": "Organ",
-      "body_system": "Respiratory System",
-      "synonyms": ["lung", "pulmonary organs"],
-      "mesh_key": "SM_Organ_Lungs"
-    },
-    {
-      "structure_id": "organ_cerebrum",
-      "name": "Cerebrum",
-      "scientific_name": "Cerebrum",
-      "category": "Organ",
-      "body_system": "Nervous System",
-      "synonyms": ["brain", "cerebral hemispheres"],
-      "mesh_key": "SM_Organ_Cerebrum"
-    },
-    {
-      "structure_id": "organ_stomach",
-      "name": "Stomach",
-      "scientific_name": "Gaster",
-      "category": "Organ",
-      "body_system": "Digestive System",
-      "synonyms": ["gastric organ"],
-      "mesh_key": "SM_Organ_Stomach"
-    },
-    {
-      "structure_id": "organ_liver",
-      "name": "Liver",
-      "scientific_name": "Hepar",
-      "category": "Organ",
-      "body_system": "Digestive System",
-      "synonyms": ["hepatic organ"],
-      "mesh_key": "SM_Organ_Liver"
+      "structure_id": "bone_skull_cranium",
+      "name": "Cranium",
+      "scientific_name": "Neurocranium",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": [
+        "skull",
+        "braincase",
+        "cranium",
+        "head bone"
+      ],
+      "mesh_key": "SM_Bone_Cranium"
     },
     {
       "structure_id": "nerve_musculocutaneous",
@@ -152,7 +236,10 @@
       "scientific_name": "Nervus musculocutaneus",
       "category": "Nerve",
       "body_system": "Nervous System",
-      "synonyms": ["musculocutaneous"],
+      "synonyms": [
+        "musculocutaneous",
+        "C5-C7 arm nerve"
+      ],
       "mesh_key": "SM_Nerve_Musculocutaneous"
     },
     {
@@ -161,8 +248,172 @@
       "scientific_name": "Nervus radialis",
       "category": "Nerve",
       "body_system": "Nervous System",
-      "synonyms": ["radial"],
+      "synonyms": [
+        "radial",
+        "posterior cord nerve"
+      ],
       "mesh_key": "SM_Nerve_Radial"
+    },
+    {
+      "structure_id": "nerve_sciatic",
+      "name": "Sciatic Nerve",
+      "scientific_name": "Nervus ischiadicus",
+      "category": "Nerve",
+      "body_system": "Nervous System",
+      "synonyms": [
+        "sciatic",
+        "ischiadic nerve",
+        "largest nerve in the body"
+      ],
+      "mesh_key": "SM_Nerve_Sciatic"
+    },
+    {
+      "structure_id": "organ_cerebrum",
+      "name": "Cerebrum",
+      "scientific_name": "Cerebrum",
+      "category": "Organ",
+      "body_system": "Nervous System",
+      "synonyms": [
+        "brain",
+        "cerebral hemispheres",
+        "telencephalon"
+      ],
+      "mesh_key": "SM_Organ_Cerebrum"
+    },
+    {
+      "structure_id": "organ_cerebellum",
+      "name": "Cerebellum",
+      "scientific_name": "Cerebellum",
+      "category": "Organ",
+      "body_system": "Nervous System",
+      "synonyms": [
+        "little brain",
+        "hindbrain balance center"
+      ],
+      "mesh_key": "SM_Organ_Cerebellum"
+    },
+    {
+      "structure_id": "organ_heart",
+      "name": "Heart",
+      "scientific_name": "Cor",
+      "category": "Organ",
+      "body_system": "Cardiovascular System",
+      "synonyms": [
+        "cardiac organ",
+        "myocardium",
+        "pump"
+      ],
+      "mesh_key": "SM_Organ_Heart"
+    },
+    {
+      "structure_id": "vessel_aorta",
+      "name": "Aorta",
+      "scientific_name": "Aorta",
+      "category": "Vessel",
+      "body_system": "Cardiovascular System",
+      "synonyms": [
+        "main artery",
+        "largest artery"
+      ],
+      "mesh_key": "SM_Vessel_Aorta"
+    },
+    {
+      "structure_id": "vessel_brachial_artery",
+      "name": "Brachial Artery",
+      "scientific_name": "Arteria brachialis",
+      "category": "Vessel",
+      "body_system": "Cardiovascular System",
+      "synonyms": [
+        "arm artery",
+        "blood pressure artery"
+      ],
+      "mesh_key": "SM_Vessel_BrachialArtery"
+    },
+    {
+      "structure_id": "organ_lungs",
+      "name": "Lungs",
+      "scientific_name": "Pulmones",
+      "category": "Organ",
+      "body_system": "Respiratory System",
+      "synonyms": [
+        "lung",
+        "pulmonary organs",
+        "breathing organs"
+      ],
+      "mesh_key": "SM_Organ_Lungs"
+    },
+    {
+      "structure_id": "organ_trachea",
+      "name": "Trachea",
+      "scientific_name": "Trachea",
+      "category": "Organ",
+      "body_system": "Respiratory System",
+      "synonyms": [
+        "windpipe",
+        "air tube"
+      ],
+      "mesh_key": "SM_Organ_Trachea"
+    },
+    {
+      "structure_id": "organ_liver",
+      "name": "Liver",
+      "scientific_name": "Hepar",
+      "category": "Organ",
+      "body_system": "Digestive System",
+      "synonyms": [
+        "hepatic organ",
+        "liver organ"
+      ],
+      "mesh_key": "SM_Organ_Liver"
+    },
+    {
+      "structure_id": "organ_stomach",
+      "name": "Stomach",
+      "scientific_name": "Gaster",
+      "category": "Organ",
+      "body_system": "Digestive System",
+      "synonyms": [
+        "gastric organ",
+        "belly organ",
+        "tummy"
+      ],
+      "mesh_key": "SM_Organ_Stomach"
+    },
+    {
+      "structure_id": "organ_pancreas",
+      "name": "Pancreas",
+      "scientific_name": "Pancreas",
+      "category": "Organ",
+      "body_system": "Digestive System",
+      "synonyms": [
+        "pancreatic gland",
+        "insulin gland"
+      ],
+      "mesh_key": "SM_Organ_Pancreas"
+    },
+    {
+      "structure_id": "organ_kidney",
+      "name": "Kidney",
+      "scientific_name": "Ren",
+      "category": "Organ",
+      "body_system": "Urinary System",
+      "synonyms": [
+        "kidneys",
+        "renal organ"
+      ],
+      "mesh_key": "SM_Organ_Kidney"
+    },
+    {
+      "structure_id": "organ_thyroid_gland",
+      "name": "Thyroid Gland",
+      "scientific_name": "Glandula thyroidea",
+      "category": "Organ",
+      "body_system": "Endocrine System",
+      "synonyms": [
+        "thyroid",
+        "neck butterfly gland"
+      ],
+      "mesh_key": "SM_Organ_Thyroid"
     }
   ]
 }

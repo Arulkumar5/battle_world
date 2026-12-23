@@ -19,6 +19,7 @@ from app.services.gemini_service import (
 )
 from app.services.rag_service import AnatomyRAGService, RetrievedDocument, get_rag_service
 from app.services.structure_registry import StructureRegistryService, get_structure_registry
+from app.services.supabase_service import SupabaseBackendService
 
 logger = logging.getLogger(__name__)
 
@@ -216,6 +217,28 @@ class AnatomyChatService:
                 f"{m.role.upper()}: {m.content}" for m in request.history[-8:]
             ) or "None"
             context_block = self.rag.format_context_for_prompt(docs)
+
+            # Augment with live Supabase pgvector chunks when configured (graceful fallback if unavailable)
+            supa = SupabaseBackendService()
+            if supa.is_configured:
+                try:
+                    q_vec = self.gemini.embed_query_768(request.message)
+                    vec_hits = supa.search_chunks(q_vec, match_count=3, min_similarity=0.35)
+                    if vec_hits:
+                        extra_lines = [
+                            f"[PGVECTOR {i}] doc={h.get('document_title')} p.{h.get('page_number')} "
+                            f"chunk={h.get('chunk_id')} sim={float(h.get('similarity_score', 0)):.3f}\n{h.get('content', '')}"
+                            for i, h in enumerate(vec_hits, start=1)
+                        ]
+                        context_block += "\n\nLIVE SUPABASE PGVECTOR CHUNKS:\n" + "\n\n".join(extra_lines)
+                        existing_titles = {s.title for s in sources}
+                        for h in vec_hits:
+                            title = f"{h.get('document_title')} (p.{h.get('page_number')})"
+                            if h.get("document_title") and title not in existing_titles:
+                                existing_titles.add(title)
+                                sources.append(ReferenceSource(title=title, license="Verified Supabase Vector Store"))
+                except Exception as exc:
+                    logger.warning("Skipping Supabase pgvector augmentation: %s", type(exc).__name__)
             prompt = (
                 f"STUDENT DIFFICULTY LEVEL: {request.difficulty_level}\n\n"
                 f"CONVERSATION HISTORY:\n{history_block}\n\n"

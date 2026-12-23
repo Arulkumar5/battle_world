@@ -9,6 +9,7 @@ from app.schemas import HealthResponse, StructureSummary
 from app.services.gemini_service import get_gemini_service
 from app.services.rag_service import get_rag_service
 from app.services.structure_registry import get_structure_registry
+from app.services.supabase_service import SupabaseBackendService
 
 router = APIRouter(prefix="/api", tags=["Health & 3D Registry"])
 
@@ -20,6 +21,8 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
     gemini = get_gemini_service()
     registry = get_structure_registry()
     rag = get_rag_service()
+    supa = SupabaseBackendService()
+    supa_ok = supa.check_connection() if supa.is_configured else False
 
     return HealthResponse(
         status="ok" if db_ok else "degraded",
@@ -29,6 +32,8 @@ def health_check(db: Session = Depends(get_db)) -> HealthResponse:
         database_dialect=dialect,
         gemini_configured=gemini.is_configured,
         gemini_model=gemini.model_name,
+        supabase_configured=supa.is_configured,
+        supabase_connected=supa_ok,
         registry_structures_count=registry.count(),
         rag_documents_count=rag.count(),
     )
