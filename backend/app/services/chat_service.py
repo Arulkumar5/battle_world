@@ -114,10 +114,61 @@ class AnatomyChatService:
         doc: RetrievedDocument,
         question: str,
         difficulty: str,
+        vec_hits: list[dict] | None = None,
     ) -> str:
         e = doc.entry
+        q_low = (question or "").lower()
+        wants_elaborate = any(
+            cue in q_low
+            for cue in (
+                "full", "detail", "detailed", "elaborate", "more", "deep", "complete",
+                "in depth", "how does", "role", "function", "explain more", "everything",
+            )
+        )
         related = self.registry.to_related(e.get("related_structure_ids", []))
         related_names = ", ".join(r.name for r in related) if related else "None listed in current registry"
+
+        if wants_elaborate:
+            lines = [
+                f"**{e['title']}** (*{e.get('scientific_name', '')}*) — Detailed Educational Breakdown",
+                f"- **Classification:** {e.get('system', '')} · {e.get('category', '')} · {e.get('region', '')}",
+            ]
+            if e.get("action"):
+                heading = "Full Functions & Biomechanical Actions" if e.get("category") == "Muscle" else "Full Functions & Physiological Roles"
+                lines.append(f"\n**{heading}:**\n{e['action']}")
+            if e.get("summary"):
+                lines.append(f"\n**Anatomical Overview:**\n{e['summary']}")
+            if e.get("location"):
+                lines.append(f"\n**Location & Spatial Orientation:**\n{e['location']}")
+            if e.get("origin") or e.get("insertion"):
+                lines.append("\n**Attachments:**")
+                if e.get("origin"):
+                    lines.append(f"- **Origin:** {e['origin']}")
+                if e.get("insertion"):
+                    lines.append(f"- **Insertion:** {e['insertion']}")
+            if e.get("innervation") or e.get("blood_supply"):
+                lines.append("\n**Neurovascular Supply:**")
+                if e.get("innervation"):
+                    lines.append(f"- **Nerve Supply (Innervation):** {e['innervation']}")
+                if e.get("blood_supply"):
+                    lines.append(f"- **Blood Supply:** {e['blood_supply']}")
+            if e.get("key_facts"):
+                lines.append("\n**Key Study Facts:**")
+                for fact in e["key_facts"]:
+                    lines.append(f"- {fact}")
+            if e.get("clinical_note"):
+                lines.append(f"\n**Clinical Anatomy Context (Educational Only):**\n{e['clinical_note']}")
+            if related:
+                lines.append("\n**Connected & Related Structures (clickable in 3D Viewer):**")
+                for r in related:
+                    lines.append(f"- **{r.name}** ({r.category}, {r.system})")
+            if vec_hits:
+                lines.append("\n**Additional Verified Textbook Context (Supabase pgvector):**")
+                for h in vec_hits[:2]:
+                    snippet = (h.get("content") or "").strip()
+                    if snippet:
+                        lines.append(f"- *{h.get('document_title')} (p.{h.get('page_number')}):* {snippet[:420]}")
+            return "\n".join(lines)
 
         lines = [
             f"**{e['title']}** (*{e.get('scientific_name', '')}*)",
@@ -207,10 +258,11 @@ class AnatomyChatService:
         viewer_action = self.registry.build_viewer_action(sid, related_ids=related_ids, action="highlight")
         sources = [ReferenceSource(**s) for s in self.rag.collect_sources(docs)]
 
-        # Attempt live Gemini synthesis grounded strictly in retrieved RAG docs
+        # Attempt live Gemini synthesis grounded strictly in retrieved RAG + Supabase pgvector docs
         ai_mode: Literal["gemini", "rag_fallback", "no_match_fallback"] = "rag_fallback"
         model_used: str | None = None
         answer = ""
+        vec_hits: list[dict] = []
 
         if self.gemini.is_configured:
             history_block = "\n".join(
@@ -222,7 +274,8 @@ class AnatomyChatService:
             supa = SupabaseBackendService()
             if supa.is_configured:
                 try:
-                    q_vec = self.gemini.embed_query_768(request.message)
+                    search_query = f"{entry['title']}: {request.message}" if request.history else request.message
+                    q_vec = self.gemini.embed_query_768(search_query)
                     vec_hits = supa.search_chunks(q_vec, match_count=3, min_similarity=0.35)
                     if vec_hits:
                         extra_lines = [
@@ -245,8 +298,11 @@ class AnatomyChatService:
                 f"VERIFIED REFERENCE CONTEXT:\n{context_block}\n\n"
                 f"STUDENT QUESTION:\n{request.message}\n\n"
                 "Provide a clear, accurate, educational response grounded strictly in the verified context. "
-                "If a specific detail requested by the student is not present in the context, state that clearly "
-                "instead of guessing."
+                "IMPORTANT: If the student asks for 'full function', 'more detail', 'elaborate', or follows up on a "
+                "previously explained structure, DO NOT repeat the same short summary. Give a thorough, structured, "
+                "elaborated breakdown covering every verified functional point, biomechanical/physiological role, "
+                "anatomical relationships, key study facts, and educational clinical relevance. "
+                "If a specific detail requested is not present in the context, state that clearly instead of guessing."
             )
             try:
                 answer = self.gemini.generate_text(
@@ -254,7 +310,7 @@ class AnatomyChatService:
                     system_instruction=CHAT_SYSTEM_PROMPT,
                 )
                 ai_mode = "gemini"
-                model_used = self.gemini.model_name
+                model_used = self.gemini.last_model_used or self.gemini.model_name
             except GeminiNotConfiguredError:
                 ai_mode = "rag_fallback"
             except GeminiServiceError as exc:
@@ -262,7 +318,12 @@ class AnatomyChatService:
                 ai_mode = "rag_fallback"
 
         if not answer:
-            answer = self._build_rag_fallback_answer(primary, request.message, request.difficulty_level)
+            answer = self._build_rag_fallback_answer(
+                primary,
+                request.message,
+                request.difficulty_level,
+                vec_hits=vec_hits,
+            )
             if not self.gemini.is_configured:
                 answer += (
                     "\n\n*Note: Generated directly from Anatomy360's verified RAG references "

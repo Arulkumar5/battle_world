@@ -40,6 +40,7 @@ class GeminiService:
     def __init__(self, settings: Settings | None = None, client: Any = None):
         self.settings = settings or get_settings()
         self._client = client
+        self.last_model_used: str | None = None
 
     @property
     def is_configured(self) -> bool:
@@ -76,9 +77,9 @@ class GeminiService:
         prompt: str,
         system_instruction: str,
         temperature: float | None = None,
-        max_output_tokens: int = 1200,
+        max_output_tokens: int = 1600,
     ) -> str:
-        """Generate grounded text with retry handling for transient failures."""
+        """Generate grounded text with retry and automatic Flash Lite fallback on 429/503."""
         client = self._get_client()
         config = types.GenerateContentConfig(
             system_instruction=system_instruction,
@@ -86,39 +87,63 @@ class GeminiService:
             max_output_tokens=max_output_tokens,
         )
 
-        last_exc: Exception | None = None
-        retries = max(0, self.settings.gemini_max_retries)
-        for attempt in range(retries + 1):
-            try:
-                response = client.models.generate_content(
-                    model=self.settings.gemini_model,
-                    contents=prompt,
-                    config=config,
-                )
-                text = getattr(response, "text", None)
-                if not text or not str(text).strip():
-                    raise GeminiServiceError("Gemini returned an empty response.")
-                return str(text).strip()
-            except (genai_errors.APIError, Exception) as exc:
-                if isinstance(exc, GeminiNotConfiguredError):
-                    raise
-                last_exc = exc
-                is_rl = self._is_rate_limit(exc)
-                is_tr = self._is_transient(exc)
-                if attempt < retries and (is_rl or is_tr):
-                    backoff = min(4.0, 0.5 * (2 ** attempt))
-                    logger.warning(
-                        "Gemini call attempt %d failed (%s); retrying in %.1fs",
-                        attempt + 1,
-                        type(exc).__name__,
-                        backoff,
-                    )
-                    time.sleep(backoff)
-                    continue
-                if is_rl:
-                    raise GeminiRateLimitError("Gemini API rate limit or quota exceeded.") from exc
-                raise GeminiServiceError(f"Gemini API request failed: {type(exc).__name__}") from exc
+        # Build deduplicated model candidate list (primary -> Flash Lite fallbacks)
+        candidates = [self.settings.gemini_model]
+        for fb in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
+            if fb not in candidates:
+                candidates.append(fb)
 
+        last_exc: Exception | None = None
+        last_was_rl = False
+        retries = max(0, self.settings.gemini_max_retries)
+
+        for m_idx, model_name in enumerate(candidates):
+            # Fewer retries on fallback models so responses stay snappy
+            model_attempts = (retries + 1) if m_idx == 0 else 1
+            for attempt in range(model_attempts):
+                try:
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=config,
+                    )
+                    text = getattr(response, "text", None)
+                    if not text or not str(text).strip():
+                        raise GeminiServiceError("Gemini returned an empty response.")
+                    self.last_model_used = model_name
+                    return str(text).strip()
+                except (genai_errors.APIError, Exception) as exc:
+                    if isinstance(exc, GeminiNotConfiguredError):
+                        raise
+                    last_exc = exc
+                    is_rl = self._is_rate_limit(exc)
+                    is_tr = self._is_transient(exc)
+                    last_was_rl = is_rl
+                    if (is_rl or is_tr) and attempt < model_attempts - 1:
+                        backoff = min(2.0, 0.5 * (2 ** attempt))
+                        logger.warning(
+                            "Gemini model=%s attempt %d failed (%s); retrying in %.1fs",
+                            model_name,
+                            attempt + 1,
+                            type(exc).__name__,
+                            backoff,
+                        )
+                        time.sleep(backoff)
+                        continue
+                    if (is_rl or is_tr) and m_idx < len(candidates) - 1:
+                        logger.warning(
+                            "Gemini model=%s unavailable (%s); falling back to %s",
+                            model_name,
+                            type(exc).__name__,
+                            candidates[m_idx + 1],
+                        )
+                        break
+                    if is_rl:
+                        raise GeminiRateLimitError("Gemini API rate limit or quota exceeded.") from exc
+                    raise GeminiServiceError(f"Gemini API request failed: {type(exc).__name__}") from exc
+
+        if last_was_rl:
+            raise GeminiRateLimitError("Gemini API rate limit or quota exceeded.") from last_exc
         raise GeminiServiceError(f"Gemini API request exhausted retries: {last_exc}")
 
     def generate_json(
