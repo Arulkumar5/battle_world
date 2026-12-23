@@ -3,6 +3,7 @@
 -- Enables vector search over Supabase REST API using SUPABASE_URL + API key (no DB password needed in app).
 
 CREATE EXTENSION IF NOT EXISTS vector;
+SET search_path TO public, extensions;
 
 -- 1. Shared 3D anatomy structure registry
 CREATE TABLE IF NOT EXISTS public.anatomy_structures (
@@ -60,7 +61,7 @@ CREATE TABLE IF NOT EXISTS public.anatomy_chunks (
     content           TEXT         NOT NULL,
     token_estimate    INTEGER      NOT NULL DEFAULT 0,
     embedding_model   VARCHAR(120) NOT NULL,
-    embedding         extensions.vector(768) NOT NULL,
+    embedding         vector(768)  NOT NULL,
     metadata          JSONB        NOT NULL DEFAULT '{}'::jsonb,
     created_at        TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
@@ -70,7 +71,7 @@ CREATE INDEX IF NOT EXISTS idx_rag_chunks_structure ON public.anatomy_chunks (st
 CREATE INDEX IF NOT EXISTS idx_rag_chunks_category_system ON public.anatomy_chunks (category, body_system);
 
 CREATE INDEX IF NOT EXISTS idx_rag_chunks_embedding_hnsw
-    ON public.anatomy_chunks USING hnsw (embedding extensions.vector_cosine_ops)
+    ON public.anatomy_chunks USING hnsw (embedding vector_cosine_ops)
     WITH (m = 16, ef_construction = 64);
 
 -- 4. Ingestion job audit log
@@ -130,7 +131,7 @@ GRANT SELECT ON public.anatomy_chunks TO anon, authenticated;
 -- Uses SECURITY INVOKER so RLS is always respected.
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.match_anatomy_chunks(
-    query_embedding extensions.vector(768),
+    query_embedding vector(768),
     match_count integer DEFAULT 5,
     filter_category text DEFAULT NULL,
     filter_body_system text DEFAULT NULL,
@@ -175,5 +176,8 @@ AS $$
     LIMIT GREATEST(1, LEAST(match_count, 50));
 $$;
 
-GRANT EXECUTE ON FUNCTION public.match_anatomy_chunks(extensions.vector, integer, text, text, double precision)
+GRANT EXECUTE ON FUNCTION public.match_anatomy_chunks(vector, integer, text, text, double precision)
     TO anon, authenticated;
+
+-- Immediately refresh PostgREST schema cache so REST API sees the new tables & RPC
+NOTIFY pgrst, 'reload schema';
