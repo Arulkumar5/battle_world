@@ -86,6 +86,7 @@ def test_evaluate_quiz_grades_and_saves_progress(client, test_db_session):
         "/api/ai/evaluate-quiz",
         json={
             "quiz_session_id": session_id,
+            "student_id": "quiz_student_1",
             "answers": answers,
             "save_result": True,
         },
@@ -100,7 +101,7 @@ def test_evaluate_quiz_grades_and_saves_progress(client, test_db_session):
     assert all(r["explanation"] for r in data["results"])
 
     # Confirm progress updated
-    prog_resp = client.get("/api/learning/progress")
+    prog_resp = client.get("/api/learning/progress", params={"student_id": "quiz_student_1"})
     assert prog_resp.status_code == 200
     assert prog_resp.json()["total_quizzes"] == 1
 
@@ -110,6 +111,7 @@ def test_evaluate_nonexistent_quiz_returns_404(client):
         "/api/ai/evaluate-quiz",
         json={
             "quiz_session_id": "does_not_exist",
+            "student_id": "s1",
             "answers": [{"question_id": "q1", "user_answer": "True"}],
         },
     )

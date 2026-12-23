@@ -4,13 +4,13 @@ from tests.sample_data import SAMPLE_STUDENT_RESULTS
 
 
 def test_empty_student_progress_and_onboarding_recommendations(client):
-    prog = client.get("/api/learning/progress")
+    prog = client.get("/api/learning/progress", params={"student_id": "brand_new_student"})
     assert prog.status_code == 200
     data = prog.json()
     assert data["total_quizzes"] == 0
     assert data["overall_average_score"] == 0.0
 
-    recs = client.get("/api/learning/recommendations")
+    recs = client.get("/api/learning/recommendations", params={"student_id": "brand_new_student"})
     assert recs.status_code == 200
     assert recs.json()["total_recommendations"] >= 1
 
@@ -43,6 +43,7 @@ def test_save_result_rejects_correct_greater_than_total(client):
     resp = client.post(
         "/api/learning/save-result",
         json={
+            "student_id": "bad_student",
             "body_system": "Muscular System",
             "topic": "Upper Limb",
             "total_questions": 5,

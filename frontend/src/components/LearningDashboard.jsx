@@ -9,7 +9,7 @@ function scoreColor(score) {
   return "#b91c1c";
 }
 
-export function LearningDashboard({ studentId = "demo_student", displayName = "", refreshToken = 0, onSelectStructure }) {
+export function LearningDashboard({ studentId = "demo_student", refreshToken = 0, onSelectStructure }) {
   const [progress, setProgress] = useState(null);
   const [recs, setRecs] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -45,7 +45,7 @@ export function LearningDashboard({ studentId = "demo_student", displayName = ""
             <BarChart3 size={18} color="#0f766e" />
             Personalized Learning Dashboard
           </h2>
-          <p className="subtitle">Student: {displayName || studentId} · Progress, weak areas & rule-based revision plan</p>
+          <p className="subtitle">Student: {studentId} · Progress, weak areas & rule-based revision plan</p>
         </div>
         <button className="btn btn-outline" type="button" onClick={loadData} disabled={loading}>
           <RefreshCw size={14} /> Refresh

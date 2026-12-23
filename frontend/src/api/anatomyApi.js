@@ -1,36 +1,14 @@
 /**
  * Anatomy360 Member 4 REST API client.
  * Never stores or sends Gemini API keys — all AI calls go through FastAPI.
- * Forwards the Supabase Auth access token as Authorization: Bearer <token>
- * for all protected endpoints (/api/ai/* and /api/learning/*).
  */
-import { supabase } from "../lib/supabaseClient.js";
 
 const API_BASE = import.meta.env?.VITE_API_BASE_URL || "";
 
-async function getAccessToken() {
-  if (!supabase) return null;
-  const { data } = await supabase.auth.getSession();
-  return data?.session?.access_token || null;
-}
-
-async function request(path, options = {}, { requireAuth = false } = {}) {
-  const headers = {
-    "Content-Type": "application/json",
-    ...(options.headers || {}),
-  };
-
-  if (requireAuth) {
-    const token = await getAccessToken();
-    if (!token) {
-      throw new Error("Please sign in to access this feature.");
-    }
-    headers.Authorization = `Bearer ${token}`;
-  }
-
+async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
-    headers,
   });
 
   if (!res.ok) {
@@ -41,15 +19,12 @@ async function request(path, options = {}, { requireAuth = false } = {}) {
     } catch {
       // ignore non-JSON error
     }
-    const err = new Error(message);
-    err.status = res.status;
-    throw err;
+    throw new Error(message);
   }
   return res.json();
 }
 
 export const anatomyApi = {
-  // Public endpoints
   health: () => request("/api/health"),
 
   listStructures: (params = {}) => {
@@ -59,76 +34,47 @@ export const anatomyApi = {
     return request(`/api/structures${qs ? `?${qs}` : ""}`);
   },
 
-  // Protected AI endpoints
   chat: (payload) =>
-    request(
-      "/api/ai/chat",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
-    ),
+    request("/api/ai/chat", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   explain: (payload) =>
-    request(
-      "/api/ai/explain",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
-    ),
+    request("/api/ai/explain", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   search: (payload) =>
-    request(
-      "/api/ai/search",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
-    ),
+    request("/api/ai/search", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   generateQuiz: (payload) =>
-    request(
-      "/api/ai/generate-quiz",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
-    ),
+    request("/api/ai/generate-quiz", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   evaluateQuiz: (payload) =>
+    request("/api/ai/evaluate-quiz", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getProgress: (studentId) =>
+    request(`/api/learning/progress?student_id=${encodeURIComponent(studentId)}`),
+
+  getRecommendations: (studentId, includeAiTips = true) =>
     request(
-      "/api/ai/evaluate-quiz",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
+      `/api/learning/recommendations?student_id=${encodeURIComponent(studentId)}&include_ai_tips=${includeAiTips}`
     ),
-
-  // Protected Personalized Learning endpoints
-  getProgress: (studentId) => {
-    const qs = studentId ? `?student_id=${encodeURIComponent(studentId)}` : "";
-    return request(`/api/learning/progress${qs}`, {}, { requireAuth: true });
-  },
-
-  getRecommendations: (studentId, includeAiTips = true) => {
-    const params = new URLSearchParams({ include_ai_tips: String(includeAiTips) });
-    if (studentId) params.set("student_id", studentId);
-    return request(`/api/learning/recommendations?${params.toString()}`, {}, { requireAuth: true });
-  },
 
   saveResult: (payload) =>
-    request(
-      "/api/learning/save-result",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
-      { requireAuth: true }
-    ),
+    request("/api/learning/save-result", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };
