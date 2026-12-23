@@ -1,0 +1,40 @@
+# Heart
+Structure ID: organ_heart
+Category: Organ
+System: Cardiovascular System
+Source: OpenStax Anatomy and Physiology 2e — Section 19.1 (CC BY 4.0)
+
+Location: Middle mediastinum of the thorax, resting slightly left of the midline on the thoracic diaphragm between the lungs.
+Function: Four-chambered muscular pump driving pulmonary circulation (right ventricle to lungs) and systemic circulation (left ventricle to body via the aorta).
+Anatomical Relationships: Four unidirectional valves (tricuspid, pulmonary, mitral/bicuspid, aortic). Supplied by right and left coronary arteries. Regulated by an intrinsic conduction system (SA node, AV node, bundle of His, Purkinje fibers) modulated by autonomic nerves.
+Clinical Relevance (Educational Only): The left ventricular wall is roughly three times thicker than the right because it pumps against higher systemic vascular resistance.
+
+# Lungs
+Structure ID: organ_lungs
+Category: Organ
+System: Respiratory System
+Source: OpenStax Anatomy and Physiology 2e — Section 22.2 (CC BY 4.0)
+
+Location: Paired spongy organs occupying the left and right pleural cavities of the thorax, flanking the heart and resting on the diaphragm.
+Function: Perform external gas exchange across millions of alveoli surrounded by pulmonary capillaries, absorbing oxygen and expelling carbon dioxide.
+Anatomical Relationships: Right lung has three lobes (superior, middle, inferior); left lung has two lobes and a cardiac notch accommodating the heart.
+
+# Stomach
+Structure ID: organ_stomach
+Category: Organ
+System: Digestive System
+Source: OpenStax Anatomy and Physiology 2e — Section 23.4 (CC BY 4.0)
+
+Location: J-shaped muscular organ in the left upper quadrant and epigastrium, between the esophagus and duodenum.
+Function: Temporarily stores ingested food, mixes it with gastric acid and pepsin to form chyme, and secretes intrinsic factor for vitamin B12 absorption.
+Anatomical Relationships: Divided into cardia, fundus, body, and pylorus; features three smooth muscle layers (oblique, circular, longitudinal).
+
+# Liver
+Structure ID: organ_liver
+Category: Organ
+System: Digestive System
+Source: OpenStax Anatomy and Physiology 2e — Section 23.6 (CC BY 4.0)
+
+Location: Right upper quadrant immediately inferior to the thoracic diaphragm.
+Function: Largest internal organ and gland; produces bile, metabolizes nutrients and drugs, stores glycogen, and synthesizes plasma proteins including albumin and clotting factors.
+Anatomical Relationships: Receives dual blood supply from the hepatic artery proper and hepatic portal vein.

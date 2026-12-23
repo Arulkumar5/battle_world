@@ -1,0 +1,916 @@
+{
+  "dataset_version": "1.0.0",
+  "license_note": "Educational summaries derived from openly licensed and public-domain anatomy references (OpenStax Anatomy and Physiology 2e CC BY 4.0, NIH MedlinePlus, Gray's Anatomy 20th ed. public domain).",
+  "disclaimer": "Educational information only. This content is not professional medical advice, diagnosis, or treatment.",
+  "entries": [
+    {
+      "structure_id": "muscle_biceps_brachii",
+      "title": "Biceps Brachii",
+      "scientific_name": "Musculus biceps brachii",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Upper Limb - Anterior Arm",
+      "summary": "The biceps brachii is a large, two-headed fusiform muscle on the anterior compartment of the upper arm. It crosses both the shoulder and elbow joints, making it a powerful forearm supinator and elbow flexor.",
+      "location": "Anterior compartment of the upper arm, lying superficial to the brachialis muscle between the shoulder (glenohumeral) joint and the elbow joint.",
+      "origin": "Short head: tip of the coracoid process of the scapula. Long head: supraglenoid tubercle of the scapula (runs intracapsularly through the intertubercular sulcus of the humerus).",
+      "insertion": "Radial tuberosity of the radius and the deep fascia of the forearm via the bicipital aponeurosis (lacertus fibrosus).",
+      "action": "Supinates the forearm (especially when the elbow is flexed), flexes the forearm at the elbow joint, and weakly assists flexion of the arm at the shoulder joint.",
+      "innervation": "Musculocutaneous nerve (C5-C6; occasionally minor C7 contribution via the lateral cord of the brachial plexus).",
+      "blood_supply": "Muscular branches of the brachial artery.",
+      "key_facts": [
+        "Despite common belief, the brachialis is the strongest pure elbow flexor; the biceps brachii is the strongest supinator of a flexed forearm.",
+        "Its tendon of the long head helps stabilize the humeral head within the shoulder joint.",
+        "The biceps brachii tendon reflex tests the C5-C6 spinal cord segments."
+      ],
+      "clinical_note": "Pain along the anterior shoulder or a sudden 'Popeye' bulge in the upper arm may reflect tendon irritation or rupture; such symptoms require assessment by a qualified healthcare professional.",
+      "related_structure_ids": ["muscle_triceps_brachii", "bone_scapula", "bone_humerus", "bone_radius", "nerve_musculocutaneous", "vessel_brachial_artery"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "license": "CC BY 4.0"
+        },
+        {
+          "title": "Gray's Anatomy (20th ed., public domain) — Myology: Biceps brachii",
+          "url": "https://en.wikisource.org/wiki/Gray%27s_Anatomy_(20th_ed.)/The_Muscles_and_Fasci%C3%A6_of_the_Arm",
+          "license": "Public Domain"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_triceps_brachii",
+      "title": "Triceps Brachii",
+      "scientific_name": "Musculus triceps brachii",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Upper Limb - Posterior Arm",
+      "summary": "The triceps brachii is a large, three-headed muscle forming the entire posterior compartment of the upper arm. It acts as the primary antagonist to the biceps brachii for elbow movement.",
+      "location": "Posterior compartment of the upper arm, extending from the scapula and posterior humerus down to the posterior aspect of the elbow.",
+      "origin": "Long head: infraglenoid tubercle of the scapula. Lateral head: posterior surface of the humerus superior to the radial groove. Medial head: posterior surface of the humerus inferior to the radial groove.",
+      "insertion": "Superior surface of the olecranon process of the ulna and the antebrachial fascia.",
+      "action": "Primary extensor of the forearm at the elbow joint. The long head also assists extension and adduction of the arm at the shoulder joint.",
+      "innervation": "Radial nerve (C6-C8).",
+      "blood_supply": "Profunda brachii (deep brachial) artery and branches of the brachial artery.",
+      "key_facts": [
+        "The triceps brachii makes up roughly two-thirds of the muscle mass of the upper arm.",
+        "Only the long head crosses the shoulder joint, giving it a secondary role in shoulder stabilization.",
+        "The triceps tendon reflex primarily evaluates the C7 spinal nerve root."
+      ],
+      "clinical_note": "Because the radial nerve travels closely against the radial groove of the humerus, midshaft humerus fractures can impair triceps or distal wrist extension.",
+      "related_structure_ids": ["muscle_biceps_brachii", "bone_humerus", "bone_scapula", "bone_ulna", "nerve_radial", "vessel_brachial_artery"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_deltoid",
+      "title": "Deltoid",
+      "scientific_name": "Musculus deltoideus",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Upper Limb - Shoulder",
+      "summary": "The deltoid is a thick, triangular muscle that gives the shoulder its rounded contour. It consists of anterior, middle (lateral), and posterior fiber groups that move the arm in multiple planes.",
+      "location": "Superficial lateral aspect of the shoulder, draping over the glenohumeral joint.",
+      "origin": "Lateral third of the clavicle (anterior fibers), acromion of the scapula (middle fibers), and spine of the scapula (posterior fibers).",
+      "insertion": "Deltoid tuberosity on the lateral aspect of the midshaft of the humerus.",
+      "action": "Middle fibers abduct the arm from approximately 15 to 90 degrees (after initiation by supraspinatus). Anterior fibers flex and medially rotate the arm; posterior fibers extend and laterally rotate the arm.",
+      "innervation": "Axillary nerve (C5-C6).",
+      "blood_supply": "Posterior circumflex humeral artery and deltoid branch of the thoracoacromial artery.",
+      "key_facts": [
+        "Its name comes from the Greek letter delta due to its inverted triangular shape.",
+        "The deltoid is a common site for intramuscular injections in adults.",
+        "It helps prevent inferior dislocation of the humeral head when carrying heavy objects."
+      ],
+      "clinical_note": "Injury to the axillary nerve (such as during shoulder dislocation) can weaken arm abduction and reduce sensation over the lateral shoulder ('regimental badge' area).",
+      "related_structure_ids": ["bone_clavicle", "bone_scapula", "bone_humerus", "muscle_pectoralis_major", "muscle_latissimus_dorsi"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_pectoralis_major",
+      "title": "Pectoralis Major",
+      "scientific_name": "Musculus pectoralis major",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Thorax - Anterior Chest Wall",
+      "summary": "The pectoralis major is a broad, fan-shaped muscle covering much of the anterior superior chest wall. It plays a key role in pushing, hugging, and medial rotation of the upper limb.",
+      "location": "Superficial anterior thoracic wall, forming the anterior axillary fold.",
+      "origin": "Clavicular head: medial half of the clavicle. Sternocostal head: anterior sternum, superior six costal cartilages, and aponeurosis of the external oblique muscle.",
+      "insertion": "Lateral lip of the intertubercular sulcus (bicipital groove) of the humerus.",
+      "action": "Adducts and medially rotates the humerus; clavicular head flexes the arm at the shoulder; sternocostal head extends the flexed arm back to anatomical position.",
+      "innervation": "Lateral pectoral nerve (C5-C7, clavicular head) and medial pectoral nerve (C8-T1, sternocostal head).",
+      "blood_supply": "Pectoral branch of the thoracoacromial artery and perforating branches of the internal thoracic artery.",
+      "key_facts": [
+        "Its two heads give it slightly different lines of pull across the shoulder joint.",
+        "When the arm is fixed (as in climbing), it helps lift the rib cage and can act as an accessory muscle of inspiration."
+      ],
+      "clinical_note": "Educational reference only: persistent chest wall pain should always be evaluated to distinguish musculoskeletal causes from cardiac or pulmonary conditions.",
+      "related_structure_ids": ["bone_clavicle", "bone_humerus", "muscle_deltoid", "muscle_latissimus_dorsi", "muscle_biceps_brachii"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_latissimus_dorsi",
+      "title": "Latissimus Dorsi",
+      "scientific_name": "Musculus latissimus dorsi",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Back - Thoracolumbar",
+      "summary": "The latissimus dorsi is the widest muscle of the human back, spanning from the lower spine and pelvis up to the humerus to drive powerful pulling movements.",
+      "location": "Superficial inferior posterior trunk, forming the posterior axillary fold along with teres major.",
+      "origin": "Spinous processes of T7-L5 vertebrae, thoracolumbar fascia, iliac crest, and inferior 3-4 ribs (sometimes inferior angle of scapula).",
+      "insertion": "Floor of the intertubercular sulcus (bicipital groove) of the humerus.",
+      "action": "Extends, adducts, and medially rotates the humerus at the shoulder joint; raises the trunk toward the arm during climbing or pull-ups.",
+      "innervation": "Thoracodorsal nerve (C6-C8, from the posterior cord of the brachial plexus).",
+      "blood_supply": "Thoracodorsal artery.",
+      "key_facts": [
+        "Its name literally means 'broadest muscle of the back'.",
+        "It connects the axial skeleton directly to the upper limb, anchoring pulling strength."
+      ],
+      "clinical_note": "Commonly discussed in reconstructive surgery anatomy because of its predictable neurovascular pedicle.",
+      "related_structure_ids": ["bone_humerus", "bone_scapula", "muscle_pectoralis_major", "muscle_deltoid"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_rectus_abdominis",
+      "title": "Rectus Abdominis",
+      "scientific_name": "Musculus rectus abdominis",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Abdomen - Anterior Wall",
+      "summary": "The rectus abdominis is a paired, vertically oriented strap muscle enclosed within the rectus sheath along the anterior abdominal wall, separated medially by the linea alba.",
+      "location": "Anterior midline of the abdominal wall between the pubic bones and the lower anterior rib cage.",
+      "origin": "Pubic symphysis and pubic crest.",
+      "insertion": "Xiphoid process of the sternum and costal cartilages of ribs 5-7.",
+      "action": "Flexes the lumbar vertebral column, tilts the pelvis posteriorly, compresses abdominal viscera, and assists forced expiration.",
+      "innervation": "Thoracoabdominal nerves (anterior rami of T7-T12 spinal nerves).",
+      "blood_supply": "Superior and inferior epigastric arteries.",
+      "key_facts": [
+        "Fibrous tendinous intersections divide the muscle belly into the segmented 'six-pack' appearance.",
+        "The linea alba is a fibrous midline band formed by the fusion of the abdominal aponeuroses."
+      ],
+      "clinical_note": "Separation of the paired rectus abdominis bellies along the linea alba is known anatomically as diastasis recti.",
+      "related_structure_ids": ["muscle_diaphragm", "organ_stomach", "organ_liver"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.4 Axial Muscles of the Abdominal Wall and Thorax",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_quadriceps_femoris",
+      "title": "Quadriceps Femoris",
+      "scientific_name": "Musculus quadriceps femoris",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Lower Limb - Anterior Thigh",
+      "summary": "The quadriceps femoris is a group of four muscles forming the bulk of the anterior thigh: rectus femoris, vastus lateralis, vastus medialis, and vastus intermedius.",
+      "location": "Anterior compartment of the thigh, surrounding the anterior, medial, and lateral aspects of the femur.",
+      "origin": "Rectus femoris: anterior inferior iliac spine (AIIS) and ilium above acetabulum. Vastus lateralis, vastus medialis, and vastus intermedius: proximal/anterior/posterior surfaces of the femur (linea aspera and femoral shaft).",
+      "insertion": "Base of the patella via the quadriceps tendon, continuing as the patellar ligament to the tibial tuberosity.",
+      "action": "All four heads extend the leg at the knee joint. Rectus femoris also crosses the hip joint to flex the thigh.",
+      "innervation": "Femoral nerve (L2-L4).",
+      "blood_supply": "Femoral artery and lateral circumflex femoral artery.",
+      "key_facts": [
+        "It is the largest and strongest muscle group in the human body, essential for walking, running, jumping, and standing up.",
+        "The patellar (knee-jerk) tendon reflex tests the L2-L4 (predominantly L4) spinal segments."
+      ],
+      "clinical_note": "Because rectus femoris crosses both the hip and knee, it is uniquely susceptible to strain during sprinting or kicking.",
+      "related_structure_ids": ["bone_femur", "bone_tibia", "muscle_gastrocnemius", "nerve_sciatic"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_gastrocnemius",
+      "title": "Gastrocnemius",
+      "scientific_name": "Musculus gastrocnemius",
+      "category": "Muscle",
+      "system": "Muscular System",
+      "region": "Lower Limb - Posterior Leg",
+      "summary": "The gastrocnemius is the most superficial muscle of the posterior leg (calf). Its two large bellies unite with the soleus to form the calcaneal (Achilles) tendon.",
+      "location": "Superficial posterior compartment of the lower leg, crossing both the knee and ankle joints.",
+      "origin": "Lateral head: lateral aspect of the lateral femoral condyle. Medial head: popliteal surface of the femur superior to the medial femoral condyle.",
+      "insertion": "Posterior surface of the calcaneus (heel bone) via the calcaneal (Achilles) tendon.",
+      "action": "Plantarflexes the foot at the ankle joint (push-off during walking/jumping) and assists flexion of the leg at the knee joint.",
+      "innervation": "Tibial nerve (S1-S2), a major terminal branch of the sciatic nerve.",
+      "blood_supply": "Sural arteries (branches of the popliteal artery).",
+      "key_facts": [
+        "Together with the soleus muscle, it forms the triceps surae.",
+        "Because it crosses the knee, plantarflexion strength is greatest when the knee is extended."
+      ],
+      "clinical_note": "Sudden push-off forces can strain the gastrocnemius or injure the Achilles tendon; persistent swelling or inability to bear weight warrants medical evaluation.",
+      "related_structure_ids": ["bone_femur", "bone_tibia", "nerve_sciatic", "muscle_quadriceps_femoris"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "muscle_diaphragm",
+      "title": "Thoracic Diaphragm",
+      "scientific_name": "Diaphragma",
+      "category": "Muscle",
+      "system": "Respiratory System",
+      "region": "Thoracoabdominal Junction",
+      "summary": "The thoracic diaphragm is a dome-shaped skeletal muscle separating the thoracic cavity from the abdominal cavity. It is the principal muscle of quiet breathing (inspiration).",
+      "location": "Inferior boundary of the thoracic cavity, superior to the liver and stomach and inferior to the heart and lungs.",
+      "origin": "Xiphoid process of the sternum, inferior six costal cartilages and ribs, and lumbar vertebrae (L1-L3) via the right and left crura.",
+      "insertion": "Central tendon of the diaphragm (a strong aponeurotic sheet).",
+      "action": "Contracts and flattens downward during inspiration, increasing thoracic volume and lowering intrathoracic pressure to draw air into the lungs; relaxes upward during quiet expiration.",
+      "innervation": "Phrenic nerves (C3-C5 — remembered by 'C3, 4, 5 keeps the diaphragm alive').",
+      "blood_supply": "Superior and inferior phrenic arteries, pericardiophrenic, and musculophrenic arteries.",
+      "key_facts": [
+        "Three major openings pierce the diaphragm: caval opening (T8, IVC), esophageal hiatus (T10, esophagus), and aortic hiatus (T12, aorta).",
+        "Diaphragmatic contraction also assists venous return to the heart by creating a thoracoabdominal pressure gradient."
+      ],
+      "clinical_note": "Irritation of the diaphragm can cause referred pain to the shoulder tip because the phrenic nerve shares C3-C5 roots with supraclavicular nerves.",
+      "related_structure_ids": ["organ_lungs", "organ_heart", "vessel_aorta", "organ_liver", "organ_stomach", "muscle_rectus_abdominis"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 11.4 Axial Muscles of the Abdominal Wall and Thorax",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_humerus",
+      "title": "Humerus",
+      "scientific_name": "Os humerus",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Upper Limb - Arm",
+      "summary": "The humerus is the single long bone of the upper arm, articulating proximally with the scapula at the shoulder and distally with the radius and ulna at the elbow.",
+      "location": "Upper arm, between the glenohumeral (shoulder) joint and the elbow joint.",
+      "origin": null,
+      "insertion": null,
+      "action": "Forms the structural lever of the upper arm, transmits loads between the hand and axial skeleton, and provides attachment sites for shoulder and elbow muscles.",
+      "innervation": "Adjacent nerves closely hug the humerus: axillary nerve (surgical neck), radial nerve (radial groove), and ulnar nerve (medial epicondyle).",
+      "blood_supply": "Nutrient arteries from the brachial and profunda brachii arteries, plus circumflex humeral vessels.",
+      "key_facts": [
+        "Major landmarks include the head, greater and lesser tubercles, deltoid tuberosity, radial groove, trochlea, and capitulum.",
+        "The trochlea articulates with the ulna; the capitulum articulates with the radius."
+      ],
+      "clinical_note": "The close relationship of major nerves to the surgical neck, midshaft, and medial epicondyle makes neurovascular checks essential in humeral trauma.",
+      "related_structure_ids": ["bone_scapula", "bone_radius", "bone_ulna", "muscle_biceps_brachii", "muscle_triceps_brachii", "muscle_deltoid", "nerve_radial"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.2 Bones of the Upper Limb",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_scapula",
+      "title": "Scapula",
+      "scientific_name": "Scapula",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Upper Limb - Pectoral Girdle",
+      "summary": "The scapula (shoulder blade) is a flat, triangular bone on the posterior thoracic wall that anchors the upper limb and forms the shallow glenoid socket of the shoulder joint.",
+      "location": "Posterolateral aspect of the upper thorax, overlying ribs 2 through 7.",
+      "origin": null,
+      "insertion": null,
+      "action": "Provides extensive muscle attachment sites for rotator cuff, deltoid, biceps, triceps, and back muscles, enabling wide shoulder mobility.",
+      "innervation": "Periosteum supplied by branches of the brachial plexus (suprascapular and dorsal scapular regions).",
+      "blood_supply": "Rich collateral anastomosis around the scapula involving suprascapular, circumflex scapular, and dorsal scapular arteries.",
+      "key_facts": [
+        "Important landmarks: glenoid cavity, coracoid process (short head of biceps origin), acromion, scapular spine, and supraglenoid/infraglenoid tubercles.",
+        "Its shallow glenoid cavity prioritizes shoulder mobility over bony stability."
+      ],
+      "clinical_note": "Altered scapular motion ('scapular winging') can be associated with injury to the long thoracic nerve affecting serratus anterior.",
+      "related_structure_ids": ["bone_clavicle", "bone_humerus", "muscle_biceps_brachii", "muscle_triceps_brachii", "muscle_deltoid", "muscle_latissimus_dorsi"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.1 The Pectoral Girdle",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_clavicle",
+      "title": "Clavicle",
+      "scientific_name": "Clavicula",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Upper Limb - Pectoral Girdle",
+      "summary": "The clavicle (collarbone) is an S-shaped long bone that acts as a strut connecting the upper limb directly to the axial skeleton at the sternum.",
+      "location": "Anterior superior thorax, running horizontally between the manubrium of the sternum and the acromion of the scapula.",
+      "origin": null,
+      "insertion": null,
+      "action": "Maintains shoulder width, transmits mechanical forces from the upper limb to the axial skeleton, and protects underlying subclavian vessels and the brachial plexus.",
+      "innervation": "Supraclavicular nerves supply overlying skin and adjacent periosteum.",
+      "blood_supply": "Branches of the suprascapular, thoracoacromial, and internal thoracic arteries.",
+      "key_facts": [
+        "It is the only long bone in the human body that lies horizontally.",
+        "It is among the first bones to begin ossification and the last to fuse completely."
+      ],
+      "clinical_note": "The middle third of the clavicle is the most frequent fracture site in adults and children due to its thinner cross-section and curved transition.",
+      "related_structure_ids": ["bone_scapula", "muscle_deltoid", "muscle_pectoralis_major"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.1 The Pectoral Girdle",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_radius",
+      "title": "Radius",
+      "scientific_name": "Radius",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Upper Limb - Forearm",
+      "summary": "The radius is the lateral (thumb-side) bone of the forearm in anatomical position. It pivots around the ulna to allow pronation and supination of the hand.",
+      "location": "Lateral forearm, extending from the elbow joint (capitulum of humerus) to the wrist joint (carpal bones).",
+      "origin": null,
+      "insertion": null,
+      "action": "Rotates during pronation/supination and bears most of the force transmitted from the hand across the wrist joint.",
+      "innervation": "Periosteal branches from adjacent median and radial nerves.",
+      "blood_supply": "Nutrient branches of the anterior interosseous and radial arteries.",
+      "key_facts": [
+        "Its proximal radial tuberosity is the primary insertion site for the biceps brachii muscle.",
+        "Distally, the radius widens to articulate with the scaphoid and lunate carpal bones."
+      ],
+      "clinical_note": "Falling onto an outstretched hand frequently injures the distal radius.",
+      "related_structure_ids": ["bone_ulna", "bone_humerus", "muscle_biceps_brachii"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.2 Bones of the Upper Limb",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_ulna",
+      "title": "Ulna",
+      "scientific_name": "Ulna",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Upper Limb - Forearm",
+      "summary": "The ulna is the medial (pinky-side) bone of the forearm in anatomical position. It serves as the primary stabilizing bone of the forearm and forms the hinge of the elbow joint.",
+      "location": "Medial forearm, running parallel to the radius from the elbow to the wrist.",
+      "origin": null,
+      "insertion": null,
+      "action": "Forms the main bony hinge with the humerus at the elbow and provides a stable axis around which the radius rotates.",
+      "innervation": "Periosteal branches from the ulnar and median nerves.",
+      "blood_supply": "Anterior interosseous and ulnar recurrent arteries.",
+      "key_facts": [
+        "The proximal olecranon process forms the bony point of the elbow and receives the triceps brachii tendon.",
+        "Unlike the radius, the ulna does not directly articulate with the proximal carpal bones (it is separated by the triangular fibrocartilage complex)."
+      ],
+      "clinical_note": "The olecranon is subcutaneous and relatively exposed to direct impact trauma.",
+      "related_structure_ids": ["bone_radius", "bone_humerus", "muscle_triceps_brachii"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.2 Bones of the Upper Limb",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_femur",
+      "title": "Femur",
+      "scientific_name": "Os femoris",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Lower Limb - Thigh",
+      "summary": "The femur (thigh bone) is the longest, heaviest, and strongest bone in the human body. It supports full body weight during standing, walking, and running.",
+      "location": "Thigh, articulating proximally with the acetabulum of the pelvis (hip joint) and distally with the tibia and patella (knee joint).",
+      "origin": null,
+      "insertion": null,
+      "action": "Transmits weight from the pelvis to the lower leg and provides massive leverage for hip and knee muscles.",
+      "innervation": "Branches of the femoral, obturator, and sciatic nerves supply adjacent hip and knee capsules.",
+      "blood_supply": "Medial and lateral circumflex femoral arteries and perforating branches of the profunda femoris artery.",
+      "key_facts": [
+        "Key landmarks: head, neck, greater and lesser trochanters, linea aspera, and medial/lateral condyles.",
+        "The femoral shaft angles slightly medially toward the knee to align the knees closer to the body's center of gravity."
+      ],
+      "clinical_note": "The medial circumflex femoral artery provides the primary blood supply to the adult femoral head, making it clinically significant in displaced femoral neck fractures.",
+      "related_structure_ids": ["bone_tibia", "muscle_quadriceps_femoris", "muscle_gastrocnemius", "nerve_sciatic"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.4 Bones of the Lower Limb",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_tibia",
+      "title": "Tibia",
+      "scientific_name": "Tibia",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Lower Limb - Leg",
+      "summary": "The tibia (shinbone) is the larger, medial, and primary weight-bearing bone of the lower leg, articulating proximally with the femur and distally with the talus.",
+      "location": "Medial anterior lower leg between the knee joint and the ankle joint.",
+      "origin": null,
+      "insertion": null,
+      "action": "Carries nearly all of the body's weight transmitted down the lower leg from the femur to the ankle and foot.",
+      "innervation": "Periosteal branches from the tibial and deep fibular nerves.",
+      "blood_supply": "Nutrient artery arising from the posterior tibial artery.",
+      "key_facts": [
+        "Its anterior border sits directly beneath the skin and is palpable as the shin.",
+        "The tibial tuberosity serves as the attachment site of the patellar ligament from the quadriceps femoris."
+      ],
+      "clinical_note": "Because the anteromedial tibia lacks substantial muscle coverage, it has relatively vulnerable soft-tissue protection.",
+      "related_structure_ids": ["bone_femur", "muscle_quadriceps_femoris", "muscle_gastrocnemius"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 8.4 Bones of the Lower Limb",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "bone_skull_cranium",
+      "title": "Cranium",
+      "scientific_name": "Neurocranium",
+      "category": "Bone",
+      "system": "Skeletal System",
+      "region": "Head - Axial Skeleton",
+      "summary": "The cranium (neurocranium) is the rigid protective bony vault of the skull that encloses the brain, meninges, and major cranial blood vessels.",
+      "location": "Superior and posterior portions of the head, composed of eight cranial bones joined largely by interlocking sutures.",
+      "origin": null,
+      "insertion": null,
+      "action": "Protects the cerebrum, cerebellum, and brainstem from mechanical injury while providing openings (foramina) for cranial nerves and vessels.",
+      "innervation": "Overlying pericranium and dura are innervated largely by branches of the trigeminal nerve (CN V) and upper cervical nerves.",
+      "blood_supply": "Branches of the external and internal carotid arteries, including the middle meningeal artery internally.",
+      "key_facts": [
+        "The eight cranial bones are: frontal (1), parietal (2), temporal (2), occipital (1), sphenoid (1), and ethmoid (1).",
+        "Major sutures include the coronal, sagittal, lambdoid, and squamous sutures."
+      ],
+      "clinical_note": "The pterion is a thin H-shaped junction on the lateral cranium overlying the anterior branch of the middle meningeal artery.",
+      "related_structure_ids": ["organ_cerebrum", "organ_cerebellum"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 7.2 The Skull",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "nerve_musculocutaneous",
+      "title": "Musculocutaneous Nerve",
+      "scientific_name": "Nervus musculocutaneus",
+      "category": "Nerve",
+      "system": "Nervous System",
+      "region": "Upper Limb - Brachial Plexus",
+      "summary": "The musculocutaneous nerve is a mixed peripheral nerve arising from the lateral cord of the brachial plexus (C5-C7). It is the principal motor nerve of the anterior upper arm.",
+      "location": "Pierces the coracobrachialis muscle and descends between the biceps brachii and brachialis muscles before continuing as the lateral cutaneous nerve of the forearm.",
+      "origin": null,
+      "insertion": null,
+      "action": "Motor supply to the anterior arm compartment (coracobrachialis, biceps brachii, and brachialis — the 'BBC' muscles). Sensory supply to the lateral forearm skin.",
+      "innervation": "Spinal nerve roots C5, C6, and C7 (lateral cord of brachial plexus).",
+      "blood_supply": "Vasa nervorum from branches of the axillary and brachial arteries.",
+      "key_facts": [
+        "A classic student mnemonic for its motor targets is 'BBC': Biceps brachii, Brachialis, and Coracobrachialis.",
+        "After supplying the anterior arm muscles, its sensory continuation is named the lateral antebrachial cutaneous nerve."
+      ],
+      "clinical_note": "Isolated musculocutaneous nerve injury is uncommon but weakens elbow flexion and forearm supination while reducing sensation along the lateral forearm.",
+      "related_structure_ids": ["muscle_biceps_brachii", "bone_humerus", "vessel_brachial_artery"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 13.4 The Peripheral Nervous System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "nerve_radial",
+      "title": "Radial Nerve",
+      "scientific_name": "Nervus radialis",
+      "category": "Nerve",
+      "system": "Nervous System",
+      "region": "Upper Limb - Brachial Plexus",
+      "summary": "The radial nerve is the largest terminal branch of the posterior cord of the brachial plexus (C5-T1). It supplies the posterior (extensor) compartments of both the arm and forearm.",
+      "location": "Curves posteriorly around the midshaft of the humerus in the radial groove alongside the profunda brachii artery, then crosses anterior to the lateral epicondyle.",
+      "origin": null,
+      "insertion": null,
+      "action": "Motor supply to triceps brachii, brachioradialis, and all posterior forearm extensors (wrist/finger extension). Sensory supply to the posterior arm/forearm and dorsal lateral hand.",
+      "innervation": "Spinal nerve roots C5-T1 (posterior cord of brachial plexus).",
+      "blood_supply": "Accompanies the profunda brachii artery in the radial groove.",
+      "key_facts": [
+        "Student mnemonic 'BEST': supplies Brachioradialis, Extensors, Supinator, and Triceps.",
+        "Its superficial branch is purely sensory in the distal forearm and hand."
+      ],
+      "clinical_note": "Compression or injury in the radial groove classically causes weakness of wrist extension ('wrist drop').",
+      "related_structure_ids": ["muscle_triceps_brachii", "bone_humerus", "bone_radius"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 13.4 The Peripheral Nervous System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "nerve_sciatic",
+      "title": "Sciatic Nerve",
+      "scientific_name": "Nervus ischiadicus",
+      "category": "Nerve",
+      "system": "Nervous System",
+      "region": "Lower Limb - Sacral Plexus",
+      "summary": "The sciatic nerve is the thickest and longest single nerve in the human body, formed from the sacral plexus (L4-S3). It supplies motor and sensory function to most of the posterior thigh, leg, and foot.",
+      "location": "Exits the pelvis through the greater sciatic foramen (typically inferior to the piriformis), runs deep in the posterior thigh, and divides near the popliteal fossa into the tibial and common fibular nerves.",
+      "origin": null,
+      "insertion": null,
+      "action": "Motor supply to the hamstrings (posterior thigh) and, via its tibial and common fibular divisions, all muscles of the leg and foot. Sensory supply to the lateral leg and most of the foot.",
+      "innervation": "Lumbosacral nerve roots L4, L5, S1, S2, and S3.",
+      "blood_supply": "Accompanying artery of the sciatic nerve (branch of the inferior gluteal artery).",
+      "key_facts": [
+        "The sciatic nerve is actually two distinct nerves — the tibial nerve and the common fibular (peroneal) nerve — wrapped together in a shared connective tissue sheath.",
+        "Its tibial division innervates the gastrocnemius calf muscle."
+      ],
+      "clinical_note": "Educational context: radiating pain along the buttock and posterior leg is commonly called sciatica and requires clinical assessment to identify the underlying cause.",
+      "related_structure_ids": ["muscle_gastrocnemius", "muscle_quadriceps_femoris", "bone_femur"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 13.4 The Peripheral Nervous System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_cerebrum",
+      "title": "Cerebrum",
+      "scientific_name": "Cerebrum",
+      "category": "Organ",
+      "system": "Nervous System",
+      "region": "Head - Cranial Cavity",
+      "summary": "The cerebrum is the largest part of the human brain, consisting of left and right cerebral hemispheres divided by the longitudinal fissure and connected by the corpus callosum.",
+      "location": "Occupies the majority of the cranial cavity, superior to the cerebellum and brainstem and protected by the cranium and meninges.",
+      "origin": null,
+      "insertion": null,
+      "action": "Governs higher cognitive functions (thinking, language, memory), conscious sensory perception, and voluntary motor initiation.",
+      "innervation": "Central nervous system organ composed of gray matter (cerebral cortex and basal nuclei) and white matter tracts.",
+      "blood_supply": "Internal carotid and vertebral arteries forming the cerebral arterial circle (circle of Willis).",
+      "key_facts": [
+        "Each hemisphere has four main visible lobes: frontal, parietal, temporal, and occipital (plus the deep insula).",
+        "Gyri (ridges) and sulci (grooves) dramatically increase the surface area of the cerebral cortex."
+      ],
+      "clinical_note": "Because many motor and sensory tracts cross over (decussate), each hemisphere largely controls and perceives the opposite side of the body.",
+      "related_structure_ids": ["organ_cerebellum", "bone_skull_cranium"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 13.2 The Central Nervous System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_cerebellum",
+      "title": "Cerebellum",
+      "scientific_name": "Cerebellum",
+      "category": "Organ",
+      "system": "Nervous System",
+      "region": "Head - Posterior Cranial Fossa",
+      "summary": "The cerebellum ('little brain') sits beneath the occipital lobes and coordinates voluntary movement, posture, balance, and motor learning.",
+      "location": "Posterior cranial fossa, inferior to the tentorium cerebelli and posterior to the pons and medulla oblongata.",
+      "origin": null,
+      "insertion": null,
+      "action": "Compares intended movement signals from the cerebrum with actual proprioceptive feedback to fine-tune smooth, accurate, balanced movement.",
+      "innervation": "Connected to the brainstem by three pairs of cerebellar peduncles (superior, middle, and inferior).",
+      "blood_supply": "Superior cerebellar, anterior inferior cerebellar, and posterior inferior cerebellar arteries.",
+      "key_facts": [
+        "Although it accounts for only about 10% of brain volume, the cerebellum contains more than half of the brain's neurons.",
+        "Unlike the cerebrum, each cerebellar hemisphere primarily coordinates the SAME (ipsilateral) side of the body."
+      ],
+      "clinical_note": "Classic signs of cerebellar dysfunction discussed in neuroanatomy include ataxia (uncoordinated movement) and intention tremor.",
+      "related_structure_ids": ["organ_cerebrum", "bone_skull_cranium"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 13.2 The Central Nervous System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_heart",
+      "title": "Heart",
+      "scientific_name": "Cor",
+      "category": "Organ",
+      "system": "Cardiovascular System",
+      "region": "Thorax - Middle Mediastinum",
+      "summary": "The heart is a four-chambered muscular pump encased in the pericardium that drives continuous pulmonary and systemic circulation.",
+      "location": "Middle mediastinum of the thorax, slightly left of the midline, resting on the thoracic diaphragm between the lungs.",
+      "origin": null,
+      "insertion": null,
+      "action": "The right side pumps deoxygenated blood to the lungs (pulmonary circuit); the left side pumps oxygenated blood to the entire body via the aorta (systemic circuit).",
+      "innervation": "Intrinsic conduction system (SA node, AV node, bundle of His, Purkinje fibers), modulated by sympathetic (accelerator) and parasympathetic vagus nerve (decelerator) fibers.",
+      "blood_supply": "Right and left coronary arteries arising immediately above the aortic valve.",
+      "key_facts": [
+        "Contains four valves ensuring unidirectional flow: tricuspid, pulmonary, mitral (bicuspid), and aortic valves.",
+        "The left ventricular wall is roughly three times thicker than the right because it pumps against much higher systemic resistance."
+      ],
+      "clinical_note": "Educational reference only: chest pain, shortness of breath, or dizziness requires immediate evaluation by medical professionals.",
+      "related_structure_ids": ["vessel_aorta", "organ_lungs", "muscle_diaphragm", "vessel_brachial_artery"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 19.1 Heart Anatomy",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "license": "CC BY 4.0"
+        },
+        {
+          "title": "NIH MedlinePlus — How the Heart Works",
+          "url": "https://medlineplus.gov/howtheheartworks.html",
+          "license": "Public Domain (U.S. Government)"
+        }
+      ]
+    },
+    {
+      "structure_id": "vessel_aorta",
+      "title": "Aorta",
+      "scientific_name": "Aorta",
+      "category": "Vessel",
+      "system": "Cardiovascular System",
+      "region": "Thorax and Abdomen",
+      "summary": "The aorta is the largest elastic artery in the human body. It carries oxygenated blood away from the left ventricle to distribute throughout the systemic circulation.",
+      "location": "Arises from the left ventricle, forms the aortic arch superior to the heart, descends through the posterior thorax, pierces the diaphragm at T12, and terminates at L4 into the common iliac arteries.",
+      "origin": null,
+      "insertion": null,
+      "action": "Conveys high-pressure oxygenated blood and uses elastic recoil (Windkessel effect) to maintain continuous arterial blood flow and diastolic pressure.",
+      "innervation": "Autonomic nerve fibers form aortic plexuses; baroreceptors in the aortic arch monitor blood pressure.",
+      "blood_supply": "Inner wall nourished by diffusion; outer wall supplied by vasa vasorum.",
+      "key_facts": [
+        "Divided into four main regions: ascending aorta, aortic arch, thoracic (descending) aorta, and abdominal aorta.",
+        "Three major branches usually arise from the aortic arch: brachiocephalic trunk, left common carotid artery, and left subclavian artery."
+      ],
+      "clinical_note": "Its thick tunica media contains abundant elastic lamellae to withstand rhythmic surges of ventricular contraction.",
+      "related_structure_ids": ["organ_heart", "muscle_diaphragm", "organ_kidney", "vessel_brachial_artery"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 20.5 Circulatory Pathways",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "vessel_brachial_artery",
+      "title": "Brachial Artery",
+      "scientific_name": "Arteria brachialis",
+      "category": "Vessel",
+      "system": "Cardiovascular System",
+      "region": "Upper Limb - Anterior Arm",
+      "summary": "The brachial artery is the major blood vessel of the upper arm, continuing directly from the axillary artery to supply the anterior and posterior arm compartments.",
+      "location": "Descends along the medial aspect of the upper arm, immediately medial to the biceps brachii tendon inside the cubital fossa.",
+      "origin": null,
+      "insertion": null,
+      "action": "Delivers oxygenated blood to the arm and divides in the cubital fossa into the radial and ulnar arteries supplying the forearm and hand.",
+      "innervation": "Sympathetic vasomotor fibers travel in the adventitia.",
+      "blood_supply": "Direct continuation of the axillary artery (originating ultimately from the subclavian artery and aorta).",
+      "key_facts": [
+        "Its pulse is palpable medial to the biceps tendon in the cubital fossa — the standard site for auscultating blood pressure with a stethoscope.",
+        "The profunda brachii artery is its largest branch, supplying the posterior arm compartment."
+      ],
+      "clinical_note": "Classic medial-to-lateral order of major structures in the cubital fossa is remembered as 'MBBR': Median nerve, Brachial artery, Biceps tendon, Radial nerve.",
+      "related_structure_ids": ["muscle_biceps_brachii", "muscle_triceps_brachii", "nerve_musculocutaneous", "organ_heart", "vessel_aorta"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 20.5 Circulatory Pathways",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_lungs",
+      "title": "Lungs",
+      "scientific_name": "Pulmones",
+      "category": "Organ",
+      "system": "Respiratory System",
+      "region": "Thorax - Pleural Cavities",
+      "summary": "The lungs are paired, spongy, elastic respiratory organs specialized for gas exchange — absorbing oxygen into the bloodstream and releasing carbon dioxide.",
+      "location": "Occupy the left and right pleural cavities within the thoracic rib cage, flanking the mediastinum and resting on the diaphragm.",
+      "origin": null,
+      "insertion": null,
+      "action": "Facilitate external respiration across millions of thin-walled alveoli closely wrapped by pulmonary capillaries.",
+      "innervation": "Pulmonary plexus (parasympathetic vagus nerve causes bronchoconstriction; sympathetic fibers cause bronchodilation).",
+      "blood_supply": "Dual supply: pulmonary arteries deliver deoxygenated blood for gas exchange, while bronchial arteries deliver oxygenated blood to lung tissues.",
+      "key_facts": [
+        "The right lung has 3 lobes (superior, middle, inferior); the left lung has 2 lobes (superior, inferior) and a cardiac notch to accommodate the heart.",
+        "Each lung is enveloped by a double-layered serous membrane called the pleura."
+      ],
+      "clinical_note": "Educational reference only: persistent cough, chest pain, or breathing difficulty should be evaluated by a healthcare professional.",
+      "related_structure_ids": ["organ_trachea", "muscle_diaphragm", "organ_heart"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 22.2 The Lungs",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_trachea",
+      "title": "Trachea",
+      "scientific_name": "Trachea",
+      "category": "Organ",
+      "system": "Respiratory System",
+      "region": "Neck and Superior Thorax",
+      "summary": "The trachea (windpipe) is a flexible, reinforced tubular airway connecting the larynx to the left and right primary bronchi.",
+      "location": "Extends anteriorly to the esophagus from the C6 vertebra (inferior border of cricoid cartilage) to the sternal angle (T4-T5), where it bifurcates at the carina.",
+      "origin": null,
+      "insertion": null,
+      "action": "Conducts, warms, humidifies, and filters air moving between the upper airway and the lungs; its mucociliary escalator traps and clears inhaled particles.",
+      "innervation": "Vagus nerve (CN X) and recurrent laryngeal nerves, plus sympathetic fibers.",
+      "blood_supply": "Inferior thyroid arteries and bronchial arteries.",
+      "key_facts": [
+        "Reinforced by 16-20 C-shaped hyaline cartilage rings that prevent airway collapse during inhalation.",
+        "The open posterior side faces the esophagus and is bridged by the smooth trachealis muscle, allowing the esophagus to expand during swallowing."
+      ],
+      "clinical_note": "The carina at the tracheal bifurcation is a sensitive mucosal ridge that triggers a strong cough reflex if stimulated.",
+      "related_structure_ids": ["organ_lungs", "organ_thyroid_gland", "muscle_diaphragm"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 22.1 Organs and Structures of the Respiratory System",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_liver",
+      "title": "Liver",
+      "scientific_name": "Hepar",
+      "category": "Organ",
+      "system": "Digestive System",
+      "region": "Abdomen - Right Upper Quadrant",
+      "summary": "The liver is the largest internal organ and largest gland in the human body, performing vital metabolic, digestive, detoxifying, and synthetic roles.",
+      "location": "Right upper quadrant of the abdomen, immediately inferior to the thoracic diaphragm and protected largely by the lower right rib cage.",
+      "origin": null,
+      "insertion": null,
+      "action": "Produces bile for lipid emulsification, processes nutrients from the digestive tract, synthesizes plasma proteins (such as albumin and clotting factors), stores glycogen, and metabolizes drugs and toxins.",
+      "innervation": "Hepatic plexus containing sympathetic and parasympathetic (vagus) fibers.",
+      "blood_supply": "Dual supply: hepatic artery proper (~25% oxygen-rich blood) and hepatic portal vein (~75% nutrient-rich venous blood from the GI tract).",
+      "key_facts": [
+        "Anatomically divided into four lobes: right, left, caudate, and quadrate (functionally organized into eight Couinaud segments).",
+        "Its functional microscopic units are called hepatic lobules."
+      ],
+      "clinical_note": "The liver possesses a remarkable capacity for cellular regeneration following certain types of tissue loss or injury.",
+      "related_structure_ids": ["muscle_diaphragm", "organ_stomach", "organ_pancreas"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 23.6 Accessory Organs in Digestion",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_stomach",
+      "title": "Stomach",
+      "scientific_name": "Gaster",
+      "category": "Organ",
+      "system": "Digestive System",
+      "region": "Abdomen - Left Upper Quadrant",
+      "summary": "The stomach is a J-shaped, distensible muscular organ connecting the esophagus to the duodenum, specialized for mechanical churning and initial enzymatic digestion.",
+      "location": "Left upper quadrant and epigastric region of the abdomen, inferior to the diaphragm and medial to the spleen.",
+      "origin": null,
+      "insertion": null,
+      "action": "Temporarily stores food, churns it with hydrochloric acid and pepsin to form chyme, secretes intrinsic factor (required for vitamin B12 absorption), and regulates emptying into the duodenum.",
+      "innervation": "Parasympathetic supply via the vagus nerve (CN X); sympathetic supply via the celiac plexus (T6-T9).",
+      "blood_supply": "Branches of the celiac trunk (left/right gastric, gastroepiploic, and short gastric arteries).",
+      "key_facts": [
+        "Four main anatomical regions: cardia, fundus, body, and pylorus (ending at the pyloric sphincter).",
+        "Its muscularis externa uniquely contains three smooth muscle layers: oblique, circular, and longitudinal."
+      ],
+      "clinical_note": "Internal mucosal folds called rugae flatten as the stomach expands during a meal.",
+      "related_structure_ids": ["organ_liver", "organ_pancreas", "muscle_diaphragm", "muscle_rectus_abdominis"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 23.4 The Stomach",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_pancreas",
+      "title": "Pancreas",
+      "scientific_name": "Pancreas",
+      "category": "Organ",
+      "system": "Digestive System",
+      "region": "Abdomen - Retroperitoneal Epigastrium",
+      "summary": "The pancreas is an elongated retroperitoneal gland with BOTH exocrine (digestive enzyme secretion) and endocrine (blood glucose hormone regulation) functions.",
+      "location": "Lies transversely across the posterior abdominal wall behind the stomach, with its head cradled by the C-shaped curve of the duodenum.",
+      "origin": null,
+      "insertion": null,
+      "action": "Exocrine acinar cells release bicarbonate and digestive enzymes (amylase, lipase, proteases) into the duodenum. Endocrine islets of Langerhans secrete insulin (beta cells) and glucagon (alpha cells) into the blood.",
+      "innervation": "Autonomic fibers from the vagus nerve and splanchnic nerves via the celiac and superior mesenteric plexuses.",
+      "blood_supply": "Branches of the splenic artery, gastroduodenal artery, and superior mesenteric artery.",
+      "key_facts": [
+        "Divided into five regions: head, uncinate process, neck, body, and tail.",
+        "Only about 1-2% of pancreatic mass is endocrine islet tissue, yet it tightly regulates blood glucose homeostasis."
+      ],
+      "clinical_note": "Because of its retroperitoneal location behind the stomach, pancreatic inflammation is often described in textbooks as causing deep epigastric pain radiating to the back.",
+      "related_structure_ids": ["organ_stomach", "organ_liver", "organ_kidney"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 23.6 Accessory Organs in Digestion",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_kidney",
+      "title": "Kidney",
+      "scientific_name": "Ren",
+      "category": "Organ",
+      "system": "Urinary System",
+      "region": "Abdomen - Retroperitoneal Posterior Wall",
+      "summary": "The kidneys are paired, bean-shaped retroperitoneal organs that filter blood to remove metabolic wastes, balance fluids and electrolytes, and regulate blood pressure.",
+      "location": "Posterior abdominal wall roughly between T12 and L3 vertebrae. The right kidney sits slightly lower than the left to accommodate the liver.",
+      "origin": null,
+      "insertion": null,
+      "action": "Filter plasma in ~1 million nephrons per kidney to produce urine, regulate acid-base and electrolyte balance, secrete erythropoietin (RBC production), and activate vitamin D.",
+      "innervation": "Renal plexus (sympathetic and parasympathetic autonomic fibers).",
+      "blood_supply": "Right and left renal arteries arising directly from the abdominal aorta; receive roughly 20-25% of resting cardiac output.",
+      "key_facts": [
+        "Each kidney has an outer renal cortex, inner renal medulla (renal pyramids), and central renal pelvis draining into the ureter.",
+        "The nephron is the microscopic structural and functional filtration unit."
+      ],
+      "clinical_note": "Educational reference only: laboratory blood and urine tests interpreted by a clinician are required to evaluate kidney function.",
+      "related_structure_ids": ["vessel_aorta", "organ_liver", "organ_pancreas"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 25.3 Gross Anatomy of the Kidney",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney",
+          "license": "CC BY 4.0"
+        }
+      ]
+    },
+    {
+      "structure_id": "organ_thyroid_gland",
+      "title": "Thyroid Gland",
+      "scientific_name": "Glandula thyroidea",
+      "category": "Organ",
+      "system": "Endocrine System",
+      "region": "Neck - Anterior Inferior",
+      "summary": "The thyroid gland is a butterfly-shaped endocrine organ in the anterior neck that produces hormones regulating basal metabolic rate and calcium homeostasis.",
+      "location": "Anterior inferior neck wrapping anteriorly and laterally around the upper trachea, just inferior to the thyroid cartilage of the larynx.",
+      "origin": null,
+      "insertion": null,
+      "action": "Follicular cells synthesize thyroxine (T4) and triiodothyronine (T3) to regulate metabolism and growth; parafollicular (C) cells secrete calcitonin to lower blood calcium levels.",
+      "innervation": "Autonomic fibers from the cervical sympathetic ganglia (primarily vasomotor).",
+      "blood_supply": "Superior thyroid arteries (external carotid) and inferior thyroid arteries (thyrocervical trunk).",
+      "key_facts": [
+        "Consists of left and right lateral lobes joined across the midline by a narrow isthmus.",
+        "The recurrent laryngeal nerves travel close to the posterior surface of the thyroid lobes on their way to the larynx."
+      ],
+      "clinical_note": "The parathyroid glands typically sit embedded on the posterior surface of the thyroid lobes and secrete parathyroid hormone (PTH).",
+      "related_structure_ids": ["organ_trachea"],
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e — Section 17.4 The Thyroid Gland",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland",
+          "license": "CC BY 4.0"
+        }
+      ]
+    }
+  ]
+}

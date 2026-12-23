@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "Anatomy360 3D & AI Shared Contract",
+  "structures": [
+    {
+      "structure_id": "muscle_biceps_brachii",
+      "name": "Biceps Brachii",
+      "scientific_name": "Musculus biceps brachii",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": ["biceps", "bicep", "front arm muscle"],
+      "mesh_key": "SM_Muscle_BicepsBrachii"
+    },
+    {
+      "structure_id": "muscle_triceps_brachii",
+      "name": "Triceps Brachii",
+      "scientific_name": "Musculus triceps brachii",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": ["triceps", "tricep", "back arm muscle"],
+      "mesh_key": "SM_Muscle_TricepsBrachii"
+    },
+    {
+      "structure_id": "muscle_deltoid",
+      "name": "Deltoid",
+      "scientific_name": "Musculus deltoideus",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": ["delts", "shoulder muscle"],
+      "mesh_key": "SM_Muscle_Deltoid"
+    },
+    {
+      "structure_id": "muscle_quadriceps_femoris",
+      "name": "Quadriceps Femoris",
+      "scientific_name": "Musculus quadriceps femoris",
+      "category": "Muscle",
+      "body_system": "Muscular System",
+      "synonyms": ["quads", "front thigh muscle"],
+      "mesh_key": "SM_Muscle_QuadricepsFemoris"
+    },
+    {
+      "structure_id": "muscle_diaphragm",
+      "name": "Thoracic Diaphragm",
+      "scientific_name": "Diaphragma",
+      "category": "Muscle",
+      "body_system": "Respiratory System",
+      "synonyms": ["diaphragm", "breathing muscle"],
+      "mesh_key": "SM_Muscle_Diaphragm"
+    },
+    {
+      "structure_id": "bone_humerus",
+      "name": "Humerus",
+      "scientific_name": "Os humerus",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": ["upper arm bone"],
+      "mesh_key": "SM_Bone_Humerus"
+    },
+    {
+      "structure_id": "bone_scapula",
+      "name": "Scapula",
+      "scientific_name": "Scapula",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": ["shoulder blade"],
+      "mesh_key": "SM_Bone_Scapula"
+    },
+    {
+      "structure_id": "bone_clavicle",
+      "name": "Clavicle",
+      "scientific_name": "Clavicula",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": ["collarbone", "collar bone"],
+      "mesh_key": "SM_Bone_Clavicle"
+    },
+    {
+      "structure_id": "bone_femur",
+      "name": "Femur",
+      "scientific_name": "Os femoris",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": ["thigh bone", "thighbone"],
+      "mesh_key": "SM_Bone_Femur"
+    },
+    {
+      "structure_id": "bone_tibia",
+      "name": "Tibia",
+      "scientific_name": "Tibia",
+      "category": "Bone",
+      "body_system": "Skeletal System",
+      "synonyms": ["shinbone", "shin bone"],
+      "mesh_key": "SM_Bone_Tibia"
+    },
+    {
+      "structure_id": "organ_heart",
+      "name": "Heart",
+      "scientific_name": "Cor",
+      "category": "Organ",
+      "body_system": "Cardiovascular System",
+      "synonyms": ["cardiac organ", "myocardium"],
+      "mesh_key": "SM_Organ_Heart"
+    },
+    {
+      "structure_id": "vessel_aorta",
+      "name": "Aorta",
+      "scientific_name": "Aorta",
+      "category": "Vessel",
+      "body_system": "Cardiovascular System",
+      "synonyms": ["main artery", "largest artery"],
+      "mesh_key": "SM_Vessel_Aorta"
+    },
+    {
+      "structure_id": "organ_lungs",
+      "name": "Lungs",
+      "scientific_name": "Pulmones",
+      "category": "Organ",
+      "body_system": "Respiratory System",
+      "synonyms": ["lung", "pulmonary organs"],
+      "mesh_key": "SM_Organ_Lungs"
+    },
+    {
+      "structure_id": "organ_cerebrum",
+      "name": "Cerebrum",
+      "scientific_name": "Cerebrum",
+      "category": "Organ",
+      "body_system": "Nervous System",
+      "synonyms": ["brain", "cerebral hemispheres"],
+      "mesh_key": "SM_Organ_Cerebrum"
+    },
+    {
+      "structure_id": "organ_stomach",
+      "name": "Stomach",
+      "scientific_name": "Gaster",
+      "category": "Organ",
+      "body_system": "Digestive System",
+      "synonyms": ["gastric organ"],
+      "mesh_key": "SM_Organ_Stomach"
+    },
+    {
+      "structure_id": "organ_liver",
+      "name": "Liver",
+      "scientific_name": "Hepar",
+      "category": "Organ",
+      "body_system": "Digestive System",
+      "synonyms": ["hepatic organ"],
+      "mesh_key": "SM_Organ_Liver"
+    },
+    {
+      "structure_id": "nerve_musculocutaneous",
+      "name": "Musculocutaneous Nerve",
+      "scientific_name": "Nervus musculocutaneus",
+      "category": "Nerve",
+      "body_system": "Nervous System",
+      "synonyms": ["musculocutaneous"],
+      "mesh_key": "SM_Nerve_Musculocutaneous"
+    },
+    {
+      "structure_id": "nerve_radial",
+      "name": "Radial Nerve",
+      "scientific_name": "Nervus radialis",
+      "category": "Nerve",
+      "body_system": "Nervous System",
+      "synonyms": ["radial"],
+      "mesh_key": "SM_Nerve_Radial"
+    }
+  ]
+}

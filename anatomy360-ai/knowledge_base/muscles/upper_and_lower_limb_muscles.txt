@@ -1,0 +1,55 @@
+# Biceps Brachii
+Structure ID: muscle_biceps_brachii
+Category: Muscle
+System: Muscular System
+Source: OpenStax Anatomy and Physiology 2e — Section 11.5 (CC BY 4.0)
+
+Location: Anterior compartment of the upper arm, superficial to the brachialis muscle between the shoulder and elbow joints.
+Origin: Short head originates from the tip of the coracoid process of the scapula; long head originates from the supraglenoid tubercle of the scapula and passes through the intertubercular sulcus of the humerus.
+Insertion: Radial tuberosity of the radius and the deep fascia of the forearm via the bicipital aponeurosis.
+Action: Supinates the forearm (especially when flexed), flexes the forearm at the elbow joint, and weakly assists shoulder flexion.
+Innervation: Musculocutaneous nerve (C5-C6 spinal segments).
+Anatomical Relationships: Lies anterior to the brachialis and humerus, medial to the deltoid insertion, and adjacent to the brachial artery inside the cubital fossa.
+Clinical Relevance (Educational Only): The biceps tendon reflex assesses the C5-C6 spinal cord segments; anterior shoulder pain or sudden arm contour changes warrant evaluation by a clinician.
+
+# Triceps Brachii
+Structure ID: muscle_triceps_brachii
+Category: Muscle
+System: Muscular System
+Source: OpenStax Anatomy and Physiology 2e — Section 11.5 (CC BY 4.0)
+
+Location: Posterior compartment of the upper arm, acting as the primary antagonist to the biceps brachii.
+Origin: Long head from the infraglenoid tubercle of the scapula; lateral head from the posterior humerus superior to the radial groove; medial head from the posterior humerus inferior to the radial groove.
+Insertion: Superior surface of the olecranon process of the ulna.
+Action: Primary extensor of the forearm at the elbow joint; long head also assists shoulder extension and adduction.
+Innervation: Radial nerve (C6-C8).
+Anatomical Relationships: Wraps posteriorly around the humerus and sits close to the radial nerve in the radial groove.
+Clinical Relevance (Educational Only): The triceps tendon reflex primarily evaluates the C7 spinal nerve root.
+
+# Deltoid
+Structure ID: muscle_deltoid
+Category: Muscle
+System: Muscular System
+Source: OpenStax Anatomy and Physiology 2e — Section 11.5 (CC BY 4.0)
+
+Location: Superficial lateral aspect of the shoulder covering the glenohumeral joint.
+Origin: Lateral third of the clavicle, acromion of the scapula, and spine of the scapula.
+Insertion: Deltoid tuberosity on the lateral midshaft of the humerus.
+Action: Middle fibers abduct the arm (roughly 15 to 90 degrees); anterior fibers flex and medially rotate; posterior fibers extend and laterally rotate the arm.
+Innervation: Axillary nerve (C5-C6).
+Anatomical Relationships: Overlies the humeral head and rotator cuff tendons.
+Clinical Relevance (Educational Only): Common adult intramuscular injection site; axillary nerve injury weakens arm abduction.
+
+# Quadriceps Femoris
+Structure ID: muscle_quadriceps_femoris
+Category: Muscle
+System: Muscular System
+Source: OpenStax Anatomy and Physiology 2e — Section 11.6 (CC BY 4.0)
+
+Location: Anterior compartment of the thigh surrounding the femur; composed of rectus femoris, vastus lateralis, vastus medialis, and vastus intermedius.
+Origin: Rectus femoris from the anterior inferior iliac spine; vasti muscles from the femoral shaft and linea aspera.
+Insertion: Base of the patella via the quadriceps tendon, continuing as the patellar ligament to the tibial tuberosity.
+Action: All four heads extend the leg at the knee joint; rectus femoris also flexes the thigh at the hip.
+Innervation: Femoral nerve (L2-L4).
+Anatomical Relationships: Covers the anterior, medial, and lateral femur and stabilizes the patella.
+Clinical Relevance (Educational Only): The patellar tendon reflex tests the L2-L4 (predominantly L4) spinal segments.

@@ -1,0 +1,24 @@
+# Secrets & env
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Local DBs & temp uploads
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
