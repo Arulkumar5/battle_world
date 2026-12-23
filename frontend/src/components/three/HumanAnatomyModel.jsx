@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -90,6 +90,7 @@ function AnatomyPart({
   if (children) {
     return (
       <group
+        name={structureId}
         position={position}
         rotation={rotation}
         scale={scale}
@@ -99,7 +100,7 @@ function AnatomyPart({
       >
         {React.Children.map(children, (child) =>
           React.isValidElement(child) && child.props['data-mat'] !== false
-            ? React.cloneElement(child, { _matProps: matProps })
+            ? React.cloneElement(child, { _matProps: matProps, _partName: structureId })
             : child
         )}
       </group>
@@ -108,6 +109,7 @@ function AnatomyPart({
 
   return (
     <mesh
+      name={structureId}
       geometry={geometry}
       position={position}
       rotation={rotation}
@@ -124,9 +126,10 @@ function AnatomyPart({
 }
 
 // Helper inside multi-part AnatomyPart children
-function MatMesh({ geometry, position, rotation, scale, _matProps, castShadow = true }) {
+function MatMesh({ geometry, position, rotation, scale, _matProps, _partName, castShadow = true }) {
   return (
     <mesh
+      name={_partName}
       geometry={geometry}
       position={position}
       rotation={rotation}
@@ -568,6 +571,19 @@ export default function HumanAnatomyModel({
       skinTorso,
     };
   }, []);
+
+  // Dispose procedurally created geometries on unmount to free GPU memory
+  useEffect(() => {
+    return () => {
+      Object.values(geo).forEach((item) => {
+        if (Array.isArray(item)) {
+          item.forEach((g) => g?.dispose?.());
+        } else {
+          item?.dispose?.();
+        }
+      });
+    };
+  }, [geo]);
 
   // Subtle lifelike physiological animations (heartbeat, breathing lungs, diaphragm)
   useFrame((state, delta) => {

@@ -146,35 +146,44 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Live Interactive 3D Hero Preview */}
-            <div className="hero-canvas-card">
+            {/* Professional 3D Anatomy Hero Preview */}
+            <div className="hero-canvas-card" style={{ position: 'relative', overflow: 'hidden' }}>
               <div className="hero-canvas-top">
                 <span className="badge" style={{ background: 'rgba(4,10,24,0.78)', backdropFilter: 'blur(8px)' }}>
-                  <span className="pulse-dot" /> Live WebGL Model
+                  <span className="pulse-dot" /> Interactive 3D Atlas
                 </span>
-                <span className="badge muted" style={{ background: 'rgba(4,10,24,0.78)', backdropFilter: 'blur(8px)' }}>
-                  <RotateCw size={11} /> Drag to Rotate
-                </span>
+                <Link
+                  to="/viewer"
+                  className="badge muted"
+                  style={{ background: 'rgba(4,10,24,0.78)', backdropFilter: 'blur(8px)', textDecoration: 'none' }}
+                >
+                  <Box size={11} /> Launch WebGL
+                </Link>
               </div>
 
-              <AnatomyCanvas
-                activeSystem={previewSystem}
-                layerState={previewLayers}
-                autoRotate
-                compact
-                showGrid
+              <img
+                src="/images/hero-anatomy.jpg"
+                alt="Interactive 3D Human Anatomy model showing muscular, skeletal, circulatory, respiratory, and nervous systems"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center top',
+                  display: 'block',
+                }}
               />
 
               <div className="hero-canvas-hud">
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                   {PREVIEW_MODES.map((m) => (
-                    <button
+                    <Link
                       key={m.id}
-                      className={`camera-btn ${previewSystem === m.id ? 'active' : ''}`}
-                      onClick={() => setPreviewSystem(m.id)}
+                      to={m.id === 'all' ? '/viewer' : `/viewer?system=${m.id}`}
+                      className={`camera-btn ${m.id === 'all' ? 'active' : ''}`}
+                      style={{ textDecoration: 'none' }}
                     >
                       {m.label}
-                    </button>
+                    </Link>
                   ))}
                 </div>
                 <Link to="/viewer" style={{ color: 'var(--cyan-300)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>

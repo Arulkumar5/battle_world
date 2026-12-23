@@ -38,7 +38,7 @@ export const BODY_SYSTEMS = [
     color: '#e2e8f0',
     accent: '#cbd5e1',
     structureCount: 206,
-    viewerCount: 14,
+    viewerCount: 12,
     description:
       'The rigid internal framework of 206 bones, cartilage, and joints that supports the body, shields vital organs, and stores calcium.',
     majorStructures: [
@@ -69,7 +69,7 @@ export const BODY_SYSTEMS = [
     color: '#facc15',
     accent: '#fde047',
     structureCount: 86,
-    viewerCount: 6,
+    viewerCount: 3,
     description:
       'The high-speed electrochemical command network comprising the brain, spinal cord, and peripheral nerves that coordinates thought, sensation, and motor control.',
     majorStructures: [
@@ -98,7 +98,7 @@ export const BODY_SYSTEMS = [
     color: '#f43f5e',
     accent: '#60a5fa',
     structureCount: 48,
-    viewerCount: 6,
+    viewerCount: 3,
     description:
       'The closed cardiovascular network anchored by the four-chambered heart, delivering oxygenated blood, nutrients, hormones, and immune cells to every tissue.',
     majorStructures: [
@@ -126,7 +126,7 @@ export const BODY_SYSTEMS = [
     color: '#38bdf8',
     accent: '#7dd3fc',
     structureCount: 24,
-    viewerCount: 5,
+    viewerCount: 3,
     description:
       'The gas-exchange apparatus spanning the trachea, bronchi, paired lungs, and muscular diaphragm that oxygenates arterial blood and expels carbon dioxide.',
     majorStructures: [
@@ -154,7 +154,7 @@ export const BODY_SYSTEMS = [
     color: '#f97316',
     accent: '#fb923c',
     structureCount: 32,
-    viewerCount: 6,
+    viewerCount: 3,
     description:
       'The gastrointestinal tract and accessory organs that mechanically break down food, chemically digest macromolecules, absorb nutrients, and eliminate waste.',
     majorStructures: [
