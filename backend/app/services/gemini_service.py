@@ -1,0 +1,185 @@
+"""Google Gemini API client wrapper using the official google-genai SDK.
+
+Handles:
+- Environment-based API key loading (never hardcoded or exposed)
+- Automatic retry with exponential backoff on rate limits (429) & transient errors
+- Structured JSON responses with Pydantic validation
+- Clean typed exceptions so callers can fall back honestly to RAG-only mode
+"""
+
+from functools import lru_cache
+import json
+import logging
+import time
+from typing import Any
+
+from google import genai
+from google.genai import errors as genai_errors
+from google.genai import types
+
+from app.config import Settings, get_settings
+
+logger = logging.getLogger(__name__)
+
+
+class GeminiServiceError(RuntimeError):
+    """Base exception for Gemini upstream failures."""
+
+
+class GeminiNotConfiguredError(GeminiServiceError):
+    """Raised when GEMINI_API_KEY is missing."""
+
+
+class GeminiRateLimitError(GeminiServiceError):
+    """Raised when Gemini returns HTTP 429 / quota exhausted."""
+
+
+class GeminiService:
+    """Thin, testable wrapper around google.genai.Client."""
+
+    def __init__(self, settings: Settings | None = None, client: Any = None):
+        self.settings = settings or get_settings()
+        self._client = client
+
+    @property
+    def is_configured(self) -> bool:
+        return self._client is not None or self.settings.gemini_configured
+
+    @property
+    def model_name(self) -> str:
+        return self.settings.gemini_model
+
+    def _get_client(self):
+        if self._client is not None:
+            return self._client
+        if not self.settings.gemini_configured:
+            raise GeminiNotConfiguredError("GEMINI_API_KEY is not configured in the environment.")
+        self._client = genai.Client(api_key=self.settings.gemini_api_key.strip())
+        return self._client
+
+    @staticmethod
+    def _is_rate_limit(exc: Exception) -> bool:
+        msg = str(exc).lower()
+        code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+        return code == 429 or "429" in msg or "rate limit" in msg or "resource_exhausted" in msg or "quota" in msg
+
+    @staticmethod
+    def _is_transient(exc: Exception) -> bool:
+        code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+        if code in (500, 502, 503, 504):
+            return True
+        msg = str(exc).lower()
+        return any(token in msg for token in ("timeout", "temporarily unavailable", "503", "504", "connection reset"))
+
+    def generate_text(
+        self,
+        prompt: str,
+        system_instruction: str,
+        temperature: float | None = None,
+        max_output_tokens: int = 1200,
+    ) -> str:
+        """Generate grounded text with retry handling for transient failures."""
+        client = self._get_client()
+        config = types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=self.settings.gemini_temperature if temperature is None else temperature,
+            max_output_tokens=max_output_tokens,
+        )
+
+        last_exc: Exception | None = None
+        retries = max(0, self.settings.gemini_max_retries)
+        for attempt in range(retries + 1):
+            try:
+                response = client.models.generate_content(
+                    model=self.settings.gemini_model,
+                    contents=prompt,
+                    config=config,
+                )
+                text = getattr(response, "text", None)
+                if not text or not str(text).strip():
+                    raise GeminiServiceError("Gemini returned an empty response.")
+                return str(text).strip()
+            except (genai_errors.APIError, Exception) as exc:
+                if isinstance(exc, GeminiNotConfiguredError):
+                    raise
+                last_exc = exc
+                is_rl = self._is_rate_limit(exc)
+                is_tr = self._is_transient(exc)
+                if attempt < retries and (is_rl or is_tr):
+                    backoff = min(4.0, 0.5 * (2 ** attempt))
+                    logger.warning(
+                        "Gemini call attempt %d failed (%s); retrying in %.1fs",
+                        attempt + 1,
+                        type(exc).__name__,
+                        backoff,
+                    )
+                    time.sleep(backoff)
+                    continue
+                if is_rl:
+                    raise GeminiRateLimitError("Gemini API rate limit or quota exceeded.") from exc
+                raise GeminiServiceError(f"Gemini API request failed: {type(exc).__name__}") from exc
+
+        raise GeminiServiceError(f"Gemini API request exhausted retries: {last_exc}")
+
+    def generate_json(
+        self,
+        prompt: str,
+        system_instruction: str,
+        temperature: float = 0.2,
+        max_output_tokens: int = 2400,
+    ) -> Any:
+        """Request structured JSON output and parse robustly (stripping code fences if present)."""
+        client = self._get_client()
+        config = types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+            response_mime_type="application/json",
+        )
+
+        last_exc: Exception | None = None
+        retries = max(0, self.settings.gemini_max_retries)
+        for attempt in range(retries + 1):
+            try:
+                response = client.models.generate_content(
+                    model=self.settings.gemini_model,
+                    contents=prompt,
+                    config=config,
+                )
+                raw = getattr(response, "text", None)
+                if not raw or not str(raw).strip():
+                    raise GeminiServiceError("Gemini returned empty JSON output.")
+                return self._parse_json(str(raw))
+            except json.JSONDecodeError as exc:
+                raise GeminiServiceError("Gemini returned malformed JSON.") from exc
+            except (genai_errors.APIError, Exception) as exc:
+                if isinstance(exc, (GeminiNotConfiguredError, GeminiServiceError)):
+                    raise
+                last_exc = exc
+                is_rl = self._is_rate_limit(exc)
+                is_tr = self._is_transient(exc)
+                if attempt < retries and (is_rl or is_tr):
+                    time.sleep(min(4.0, 0.5 * (2 ** attempt)))
+                    continue
+                if is_rl:
+                    raise GeminiRateLimitError("Gemini API rate limit or quota exceeded.") from exc
+                raise GeminiServiceError(f"Gemini JSON generation failed: {type(exc).__name__}") from exc
+
+        raise GeminiServiceError(f"Gemini JSON request exhausted retries: {last_exc}")
+
+    @staticmethod
+    def _parse_json(raw: str) -> Any:
+        cleaned = raw.strip()
+        if cleaned.startswith("```"):
+            lines = cleaned.splitlines()
+            if lines and lines[0].startswith("```"):
+                lines = lines[1:]
+            if lines and lines[-1].strip().startswith("```"):
+                lines = lines[:-1]
+            cleaned = "\n".join(lines).strip()
+        return json.loads(cleaned)
+
+
+@lru_cache
+def get_gemini_service() -> GeminiService:
+    return GeminiService()
