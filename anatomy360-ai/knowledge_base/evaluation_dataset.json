@@ -1,0 +1,48 @@
+{
+  "dataset_name": "Anatomy360 RAG Evaluation Dataset",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "eval_01",
+      "question": "What is the primary function and innervation of the biceps brachii?",
+      "expected_structure_ids": ["muscle_biceps_brachii"],
+      "expected_source_file": "upper_and_lower_limb_muscles.txt",
+      "expected_key_facts": ["supinates", "flexes", "musculocutaneous"]
+    },
+    {
+      "id": "eval_02",
+      "question": "Which nerve supplies the triceps brachii and what is its insertion?",
+      "expected_structure_ids": ["muscle_triceps_brachii"],
+      "expected_source_file": "upper_and_lower_limb_muscles.txt",
+      "expected_key_facts": ["radial nerve", "olecranon"]
+    },
+    {
+      "id": "eval_03",
+      "question": "What is the role of the collarbone in the pectoral girdle?",
+      "expected_structure_ids": ["bone_clavicle"],
+      "expected_source_file": "major_bones.txt",
+      "expected_key_facts": ["strut", "sternum", "scapula"]
+    },
+    {
+      "id": "eval_04",
+      "question": "Why is the left ventricular wall of the heart thicker than the right?",
+      "expected_structure_ids": ["organ_heart"],
+      "expected_source_file": "major_organs.txt",
+      "expected_key_facts": ["three times", "systemic"]
+    },
+    {
+      "id": "eval_05",
+      "question": "How does the thoracic diaphragm produce inspiration and what nerve controls it?",
+      "expected_structure_ids": ["muscle_diaphragm"],
+      "expected_source_file": "core_body_systems.txt",
+      "expected_key_facts": ["flattens", "phrenic", "C3-C5"]
+    },
+    {
+      "id": "eval_06",
+      "question": "Explain the anatomy of a fictional organ called the chronosplen.",
+      "expected_structure_ids": [],
+      "expected_source_file": null,
+      "expected_key_facts": ["insufficient"]
+    }
+  ]
+}

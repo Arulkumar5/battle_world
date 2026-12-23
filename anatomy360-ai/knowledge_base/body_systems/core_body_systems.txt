@@ -1,0 +1,30 @@
+# Cardiovascular System Overview
+Structure ID: vessel_aorta
+Category: Vessel
+System: Cardiovascular System
+Source: OpenStax Anatomy and Physiology 2e — Section 20.5 (CC BY 4.0)
+
+The cardiovascular system circulates oxygenated and deoxygenated blood through the heart, arteries, capillaries, and veins.
+The aorta is the largest elastic artery in the human body, exiting the left ventricle, arching superiorly, descending through the thorax, passing through the aortic hiatus of the diaphragm at T12, and bifurcating at L4 into the common iliac arteries.
+Its elastic recoil maintains steady arterial blood flow and diastolic pressure between heartbeats.
+
+# Respiratory System Overview
+Structure ID: muscle_diaphragm
+Category: Muscle
+System: Respiratory System
+Source: OpenStax Anatomy and Physiology 2e — Section 11.4 (CC BY 4.0)
+
+The respiratory system conducts air to the lungs for gas exchange. The thoracic diaphragm is a dome-shaped skeletal muscle separating the thoracic and abdominal cavities.
+Action: Contracts and flattens downward during inspiration to increase thoracic volume and lower intrathoracic pressure, drawing air into the lungs.
+Innervation: Phrenic nerves (C3-C5 spinal roots).
+Three major openings pierce the diaphragm: caval opening (T8), esophageal hiatus (T10), and aortic hiatus (T12).
+
+# Nervous System Overview
+Structure ID: organ_cerebrum
+Category: Organ
+System: Nervous System
+Source: OpenStax Anatomy and Physiology 2e — Section 13.2 (CC BY 4.0)
+
+The nervous system coordinates rapid electrical communication across the central nervous system (brain and spinal cord) and peripheral nervous system (cranial and spinal nerves).
+The cerebrum is the largest region of the brain, organized into frontal, parietal, temporal, and occipital lobes governing cognition, memory, conscious sensation, and voluntary movement.
+In the upper limb brachial plexus, the musculocutaneous nerve (C5-C7) supplies anterior arm flexors including the biceps brachii, while the radial nerve (C5-T1) supplies the triceps brachii and posterior forearm extensors.

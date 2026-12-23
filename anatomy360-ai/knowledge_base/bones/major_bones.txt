@@ -1,0 +1,40 @@
+# Humerus
+Structure ID: bone_humerus
+Category: Bone
+System: Skeletal System
+Source: OpenStax Anatomy and Physiology 2e — Section 8.2 (CC BY 4.0)
+
+Location: Single long bone of the upper arm extending from the shoulder (glenohumeral) joint to the elbow joint.
+Function: Provides structural leverage for upper limb movement and attachment sites for shoulder and arm muscles including deltoid, biceps brachii, and triceps brachii.
+Anatomical Relationships: Articulates proximally with the glenoid cavity of the scapula and distally with the radius (at the capitulum) and ulna (at the trochlea). Closely bordered by the axillary nerve (surgical neck), radial nerve (radial groove), and ulnar nerve (medial epicondyle).
+Clinical Relevance (Educational Only): Neurovascular integrity should always be considered in educational discussions of humeral shaft fractures.
+
+# Scapula
+Structure ID: bone_scapula
+Category: Bone
+System: Skeletal System
+Source: OpenStax Anatomy and Physiology 2e — Section 8.1 (CC BY 4.0)
+
+Location: Flat triangular bone on the posterolateral thoracic wall overlying ribs 2 to 7 (shoulder blade).
+Function: Anchors the upper limb to the pectoral girdle and provides broad muscular attachment surfaces.
+Anatomical Relationships: Forms the shallow glenoid cavity for the humerus and articulates laterally with the clavicle at the acromioclavicular joint. Contains the coracoid process (short head of biceps origin), acromion, and supraglenoid/infraglenoid tubercles.
+
+# Clavicle
+Structure ID: bone_clavicle
+Category: Bone
+System: Skeletal System
+Source: OpenStax Anatomy and Physiology 2e — Section 8.1 (CC BY 4.0)
+
+Location: Horizontal S-shaped long bone (collarbone) spanning between the sternum and acromion of the scapula.
+Function: Acts as a mechanical strut holding the shoulder laterally away from the trunk and protecting underlying subclavian vessels and the brachial plexus.
+Anatomical Relationships: Articulates medially with the manubrium of the sternum and laterally with the scapula.
+
+# Femur
+Structure ID: bone_femur
+Category: Bone
+System: Skeletal System
+Source: OpenStax Anatomy and Physiology 2e — Section 8.4 (CC BY 4.0)
+
+Location: Thigh bone, extending from the acetabulum of the pelvis to the knee joint.
+Function: Longest, heaviest, and strongest bone in the human body; supports body weight and transmits forces between the hip and tibia.
+Anatomical Relationships: Proximal landmarks include head, neck, and greater/lesser trochanters; distal condyles articulate with the tibia and patella.
