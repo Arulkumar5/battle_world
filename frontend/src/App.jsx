@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { MessageSquare, Search, ClipboardCheck, BarChart3, User } from "lucide-react";
+import { Navigate, NavLink, Route, Routes, useNavigate } from "react-router-dom";
+import { MessageSquare, Search, ClipboardCheck, BarChart3, User, LogOut } from "lucide-react";
 import { anatomyApi } from "./api/anatomyApi.js";
+import { useAuth } from "./auth/AuthContext.jsx";
+import { ProtectedRoute } from "./auth/ProtectedRoute.jsx";
+import { LoginPage } from "./pages/LoginPage.jsx";
+import { SignupPage } from "./pages/SignupPage.jsx";
+import { ForgotPasswordPage } from "./pages/ForgotPasswordPage.jsx";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage.jsx";
 import {
   AnatomyChatbot,
   AnatomySearch,
@@ -10,18 +17,21 @@ import {
 } from "./components/index.js";
 
 const TABS = [
-  { id: "chat", label: "AI Assistant", icon: MessageSquare },
-  { id: "search", label: "Smart Search", icon: Search },
-  { id: "quiz", label: "Quiz Generator", icon: ClipboardCheck },
-  { id: "progress", label: "Learning Dashboard", icon: BarChart3 },
+  { to: "/chat", label: "AI Assistant", icon: MessageSquare },
+  { to: "/search", label: "Smart Search", icon: Search },
+  { to: "/quiz", label: "Quiz Generator", icon: ClipboardCheck },
+  { to: "/progress", label: "Learning Dashboard", icon: BarChart3 },
 ];
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState("chat");
-  const [studentId, setStudentId] = useState("demo_student");
+function AppLayout() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   const [viewerAction, setViewerAction] = useState(null);
   const [health, setHealth] = useState(null);
   const [refreshToken, setRefreshToken] = useState(0);
+
+  const studentId = user?.id || "";
+  const displayName = user?.fullName || user?.email || "Student";
 
   useEffect(() => {
     anatomyApi
@@ -36,31 +46,31 @@ export default function App() {
     }
   };
 
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark">A360</div>
           <div>
-            <h1>Anatomy360 — AI & Learning Module</h1>
+            <h1>Anatomy360 — AI &amp; Learning Module</h1>
             <span>Member 4 Independent Module · RAG + Gemini + 3D Viewer Bridge</span>
           </div>
         </div>
         <div className="status-row">
-          <div className="student-input">
+          <div className="user-pill" title={user?.email || studentId}>
             <User size={14} />
-            <input
-              id="student-id-input"
-              name="student_id"
-              aria-label="Student ID"
-              value={studentId}
-              onChange={(e) => setStudentId(e.target.value || "demo_student")}
-              placeholder="student_id"
-            />
+            <span>{displayName}</span>
           </div>
           {health?.status === "ok" ? (
             <>
-              <span className="badge badge-green">API Online · {health.registry_structures_count} Structures</span>
+              <span className="badge badge-green">
+                API Online · {health.registry_structures_count} Structures
+              </span>
               <span className={`badge ${health.gemini_configured ? "badge-blue" : "badge-teal"}`}>
                 {health.gemini_configured ? "Gemini Live" : "Verified RAG Mode"}
               </span>
@@ -68,47 +78,70 @@ export default function App() {
           ) : (
             <span className="badge badge-red">Backend Offline</span>
           )}
+          <button
+            type="button"
+            className="btn btn-outline btn-signout"
+            onClick={handleSignOut}
+          >
+            <LogOut size={14} />
+            Sign out
+          </button>
         </div>
       </header>
 
       <nav className="nav-tabs" aria-label="Module Navigation">
-        {TABS.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            className={`tab-btn ${activeTab === id ? "active" : ""}`}
-            onClick={() => setActiveTab(id)}
+        {TABS.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) => `tab-btn ${isActive ? "active" : ""}`}
           >
             <Icon size={16} />
             {label}
-          </button>
+          </NavLink>
         ))}
       </nav>
 
       <main className="workspace">
         <div>
-          {activeTab === "chat" && (
-            <AnatomyChatbot
-              studentId={studentId}
-              activeStructureId={viewerAction?.structure_id || null}
-              onSelectStructure={handleSelectStructure}
+          <Routes>
+            <Route
+              path="/chat"
+              element={
+                <AnatomyChatbot
+                  studentId={studentId}
+                  activeStructureId={viewerAction?.structure_id || null}
+                  onSelectStructure={handleSelectStructure}
+                />
+              }
             />
-          )}
-          {activeTab === "search" && <AnatomySearch onSelectStructure={handleSelectStructure} />}
-          {activeTab === "quiz" && (
-            <QuizGenerator
-              studentId={studentId}
-              onSelectStructure={handleSelectStructure}
-              onQuizCompleted={() => setRefreshToken((n) => n + 1)}
+            <Route
+              path="/search"
+              element={<AnatomySearch onSelectStructure={handleSelectStructure} />}
             />
-          )}
-          {activeTab === "progress" && (
-            <LearningDashboard
-              studentId={studentId}
-              refreshToken={refreshToken}
-              onSelectStructure={handleSelectStructure}
+            <Route
+              path="/quiz"
+              element={
+                <QuizGenerator
+                  studentId={studentId}
+                  onSelectStructure={handleSelectStructure}
+                  onQuizCompleted={() => setRefreshToken((n) => n + 1)}
+                />
+              }
             />
-          )}
+            <Route
+              path="/progress"
+              element={
+                <LearningDashboard
+                  studentId={studentId}
+                  displayName={displayName}
+                  refreshToken={refreshToken}
+                  onSelectStructure={handleSelectStructure}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/chat" replace />} />
+          </Routes>
         </div>
 
         <StructureBridgePanel viewerAction={viewerAction} />
@@ -119,5 +152,32 @@ export default function App() {
         treatment. Sources: OpenStax Anatomy &amp; Physiology 2e (CC BY 4.0), NIH MedlinePlus, Gray&apos;s Anatomy (20th ed.).
       </footer>
     </div>
+  );
+}
+
+export default function App() {
+  const { isPasswordRecovery } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isPasswordRecovery) {
+      navigate("/reset-password", { replace: true });
+    }
+  }, [isPasswordRecovery, navigate]);
+
+  return (
+    <Routes>
+      {/* Public Auth Routes */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+      {/* Protected Application Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<Navigate to="/chat" replace />} />
+        <Route path="/*" element={<AppLayout />} />
+      </Route>
+    </Routes>
   );
 }
