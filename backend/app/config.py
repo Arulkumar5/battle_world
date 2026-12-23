@@ -29,7 +29,7 @@ class Settings(BaseSettings):
 
     # Gemini API (read strictly from env)
     gemini_api_key: str = Field(default="", repr=False)
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash"
     gemini_temperature: float = 0.2
     gemini_timeout_seconds: int = 30
     gemini_max_retries: int = 2

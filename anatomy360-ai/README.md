@@ -17,7 +17,7 @@ Copy-Item .env.example .env
 
 Edit `.env`:
 - `GEMINI_API_KEY` — Google AI Studio API key (kept strictly server-side).
-- `GEMINI_EMBEDDING_MODEL=text-embedding-004` (`EMBEDDING_DIMENSION=768`).
+- `GEMINI_EMBEDDING_MODEL=gemini-embedding-001` (`EMBEDDING_DIMENSION=768`).
 - `GEMINI_GENERATION_MODEL=gemini-2.5-flash`.
 - `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/anatomy360` (requires `pgvector` extension).
 - `RAG_ADMIN_API_KEY` — secret required in `X-API-Key` header for `/api/rag/ingest` and `DELETE /api/rag/documents/{document_id}`.

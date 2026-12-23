@@ -93,10 +93,14 @@ class Settings:
 
 @lru_cache
 def get_settings() -> Settings:
-    reg_raw = os.getenv("STRUCTURE_REGISTRY_PATH", "knowledge_base/structure_registry.json")
+    reg_raw = os.getenv("RAG_STRUCTURE_REGISTRY_PATH") or os.getenv(
+        "STRUCTURE_REGISTRY_PATH", "knowledge_base/structure_registry.json"
+    )
     reg_path = Path(reg_raw)
     if not reg_path.is_absolute():
         reg_path = BASE_DIR / reg_path
+    if not reg_path.exists():
+        reg_path = BASE_DIR / "knowledge_base" / "structure_registry.json"
 
     exts = tuple(
         e.strip().lower() if e.strip().startswith(".") else f".{e.strip().lower()}"
@@ -115,10 +119,10 @@ def get_settings() -> Settings:
 
     return Settings(
         gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-        gemini_generation_model=os.getenv("GEMINI_GENERATION_MODEL", "gemini-2.5-flash").strip(),
+        gemini_generation_model=os.getenv("GEMINI_GENERATION_MODEL", "gemini-3.5-flash").strip(),
         gemini_temperature=_env_float("GEMINI_TEMPERATURE", 0.2),
         gemini_max_output_tokens=_env_int("GEMINI_MAX_OUTPUT_TOKENS", 1200),
-        gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "text-embedding-004").strip(),
+        gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001").strip(),
         embedding_dimension=dim,
         embedding_batch_size=max(1, _env_int("EMBEDDING_BATCH_SIZE", 16)),
         embedding_max_retries=max(0, _env_int("EMBEDDING_MAX_RETRIES", 3)),
