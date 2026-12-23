@@ -121,7 +121,13 @@ CREATE POLICY "public_read_anatomy_chunks"
     TO anon, authenticated
     USING (true);
 
--- Explicit Data API grants (read-only for public roles; no INSERT/UPDATE/DELETE grants)
+-- Explicit Data API grants:
+-- - backend secret key (service_role) gets full CRUD for ingestion & management
+-- - public roles (anon, authenticated) get read-only SELECT access (protected by RLS)
+GRANT ALL ON TABLE public.anatomy_structures TO service_role;
+GRANT ALL ON TABLE public.anatomy_documents TO service_role;
+GRANT ALL ON TABLE public.anatomy_chunks TO service_role;
+GRANT ALL ON TABLE public.ingestion_jobs TO service_role;
 GRANT SELECT ON public.anatomy_structures TO anon, authenticated;
 GRANT SELECT ON public.anatomy_documents TO anon, authenticated;
 GRANT SELECT ON public.anatomy_chunks TO anon, authenticated;
@@ -177,7 +183,7 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION public.match_anatomy_chunks(vector, integer, text, text, double precision)
-    TO anon, authenticated;
+    TO anon, authenticated, service_role;
 
 -- Immediately refresh PostgREST schema cache so REST API sees the new tables & RPC
 NOTIFY pgrst, 'reload schema';
